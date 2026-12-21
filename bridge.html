@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>F3K Tracker</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAcvUlEQVR4Xu1dCXSU1dn+7v2W2WeSELKQhJAEAkEUUAS0rVq1Vo/6S9WeulapVWytVetGi/7axbpgsf7aegrV36X11Bb1tyue2lZrRQUFRZQAWchCSAgkmX3mW+79z3u/LDNDgMwkJN9M7nNyNMZM5pv53nmX533e9yLv7CUCB8dwwPxt4TgcuHFwcOPgSB+SIND0H8UxKcDDCsdhIXHHwcETUo60wcMKB/ccHOmDew4O7jk40gf3HBxHKGV5LctxGHDPwXF4z8HJcw7uOTjSBg8rHEdISHlc4eAJKUe64GGFg/McHOmDew4OXspypA/uOTi45+BIH9xzcHDPwZE+uOfg4J6DI31IAuXNFY7hwcMKBw8rHOlDSv8hWQmMBIQExK6dChBLCQ+nR0PuG4eIBUKEsCrohmkYgiAgSRScsoCxYJCjvUOTGLlsHBiBLfRFBYcsnFiK5hXjEjfc6s6Q8Ol+sq2LRuOC1w7uhHuRYZGzxoGRoBqCToSrF+AVi6QTipFHESC0QEyhYVX4uIuu+8B48RNDwoIicvsYBsgz86Tcc5wiEiK6UGBHT10oLavDmiGENQgu/UFFgIDikgVZFF6rJ9/6k34wSp2SYPAsJBk5uNkHIyFugGX88Ur55HJ0MAw/wQiSj0SEVPAWF9XhaR75v15U/THK/UcKcpDnoAKkmU9dCJbRHRIkDJZxKDCC/9UdEk4uR09dIBkDfoVjELlmHCIWAjF62fHisjrxYBiSiSNDEYWDYWFZnfS148VAjKZ4l0mOXDMOQgSnjG5YJGkGHdZhDOtCNIOuWCQ5ZER4ZZuAnNoJhhHwGSdOQycUo7A2fDQZ1jgimnBCMTq+CG3poC6FVy79yCnPgZCgG3ReEXYr6fkAgwhumzCvCOsGZdUuByC3jIO9pBIPQoz+GjmoICABFbvhD3DbGEROTdn3G8ToPvvQeRm5WeU0cspzwE1FuKNXpZSm5QDMX+6KMP40p+93WsgxEgwjEm8gZVFBxSg28hAhiigQ0T5ujUiyjVJeseReQoqQrqm+fJ+84rFGZYaNxMjI/CIRkM2INrvndJQtleIBio/GjUwa5E5YQQgZmlp33S1ydd2fPOcqwkgLD4pEiagbii6eddtD3ooZejSCuH3kUrWCRFELBqZ98YLi0y9Qeva9VXjuO77T8vQ+HclH/pzrSM7Tezfmf/EfrtMK3Mq82x+UHC6ia6PManMDOeE5ECKqai8snnXFjSQeQxiJVH9i+l07nMfl6z06xcPKNQgVDCTm6z31zrlPVNwhYUEPB32zjjvu2z8ganzk+UoOIxeMA2FsxCIzvnK1s7TCUOMUiTLRgqLn/ppH3vaeViDF3TZ4mQYBeYdOTPUXcsmCV+v7j+/0+2pWB0WvTFRBktVAX+np51VdulwL9iExZ8UuIwRy1ywc4a9aEwhhIx5zTa9a8uDTibEAC0SlInJ6j3/rp+ftf3VRjdct0UGGKxgj23ukt+bf8q/8L4lUl6k2kL1SgQrYZtv6k+91f/Af2eOlBqgLJyeyv7eCENHUyguvkNweLeBHYn+tYVBkk3C8u/WxZ9/9eS+dXx6bVySUMA6UyQTpR23B6dcGT7hUUf0hIg6mJghKWULnfnvVppXXxXsPiIqNTtZ2XJZ7ToSMeMRbPafk1LP0cGjQMgCUIJuj4cW1cleD5CvYslff3DqoLxZECTkUqfN/H5xaMqX4c2cnWhUEqXjMUVQy91srt/7kNjqJh76wqdTP0i8oX9V42TnLJHeS/6eESE73wW2bOt78C/b4iKG7FMHnFPJc8OVzCi6ZIhFR2fbpkz8ONu+WHM5E92DWPkVLzhhIPrL7Xcr45mZzQgoBJe4sLi8+9UwjFkE44bUgkBHvefk5qusIwc+hNklISAkVKKFYUbRgYPvj9xvxGBbFxMlQsI+Qv+ay6wsXnqKHgpOT+chi40AY67Fo8efOtBeWEFUdzEbBbTjcBz96/8DW9ySXm5LDZpTUMCSXp6/+4/qnfyY6nCnEOYUKGNXduFL25hF96O9PHmSxcVDDkF2eaWecTzT1EGEPbduwnhL9qHQFNXTFm9++4ZX2119VvHnU0AfvvVkhuytnzv7GbUYsBjqASYZsNQ6ERT0anjJ/sad6thGLmrGDpaFEtDsCjfUHt74nOVxHcBuDoJRITufOZx7z7/5McriTkw9JC/aVnX1R2VkXasGhUmiSIFuNgyVZqPT081iqkdBmp5BJ7Hvzr1okuXg5AijQZno09NkvHjDUGKQXCRUK41GitctvdZVXJVrhZEB2GgcrUlzllQXzFxvQJxt4FcwyYl37ujb+Q7I7Rs5PUGJITk/vjo8afvuU5E5yHiaPYsufMueGOydbWZuVxmFSEVMXfcHmKyD6UGLBYopz//tvRrv2YsWW1l4aauiyN6/ljy92vfOG7PElEqMIs8p28emVF16uTiZaPSsreEoM0WYvWnoGWEZCnogwJvHYvrdfR5IkgGYnvRIfCRRJUv3aR2L794k2G/sL/UAi1sPBmZev8NXO0yOhgViW3t9P93om/Pezz3MgBBbgmTHTW1NnxKODMcVMRf27Pw3s3i7a7COPKUOZKSGizRbt6qh/+lEkKcnUKCKGLjqcdTfchSVpJHluDgBnn/UDZa4Wnvg52eVJ6opRimV5/7v/1CNRllRm8sGjuiF7fJ3/fr19w3pW2Q5xJFAfhYMFxy9itGkg46fI7MIm5FHZ5zmA47I7Ck88BeiNxJgiSaq/r/vDjaJtVK0y8B8O167nnwg27QRmLKHrhkRJCwWqLllecPzJ0MrJdcFYlhkHQohAg77aUzXbUOOpMWXnJ+G9zemmoqmgFEuyHgzsWPsIVLnJ3BclBEvSnBvuEO0OYMxymhnLMuMQMDY0teD4RZLLQ6FOGQClCIvdH/6HalpSkyUjQGXr9hzYsnHPqy+wyiWJNtUjobzZJ9R87XotHBz9c1kZ2WYc7GM9Zf5iSAmTY4oW7OvZthmPkfyCGkR2e5teWtf32UeS81Da1F+57MrCE3O8J5dVxsH4KMfUEm9NHYnHBx0+qzLswaZd4b0to40pCb4IYdFQ4zvWPkI0NYWHBTYM4TnX3wkOLHeDSzYZB6g34nFf7TyloDBJIA7uROrZtgno7cTG/ehAiS45Xb2fbW36wzMy6EUSaA+MjWjYW1NXc8WKHA4uWUWCIYFSI3/eiTil/QHt01jPJx9gORPu6/BlIqNN3Z49Lz97cNsm1v1PpMUkLeiffsFlRYtP00J+lIuCoGzyHGaPPm/2CUZijx76KbbIvrZQy25RyYT7OjKAdTX0netWg1tKFgRBcKF09jfvULz5RMvBURecEVc0AZSMgLChxh3TpjvLKokaT+zRY0Xp27U9HugTRFgaMLZfhBDR6e7d+Unj79YC7ZboPMBjRT0zZs286iY9GhZw1ryZI3yLssdzYMhGfbPmgXtPHBcARaDQu/1Dc8nGsQAEF49vz2u/ObDlHcntSeTOQU0Y6Ks479LiU84C2nRA+54byB7jgHuP8uvmpxgBYy39/t2fYkWBjWDHBmwdDN2x7lHQk4pyYr8X+nWGPvubt9sKpqSQttmOrOmtUF2XXT4oYjV1KKZQIsq2cHtLpLMdSwqoPkfoMdP8NWoQ0e4KNOxo+O1TssuVFFwQBBd3+Yzaq79rRKIoe97So74J2eE5oBOrqc5pFY6SsqRPJyjIZf+u7XokfKxdOqhNPXktf35p//tvQWWboFtGoqQG/OXnLCs97cu5pCbMDuMw6S9v9WzJmSwLRcCA9dVvA18yLit5EEb1v/6ZGujFUlJwQUggmjr7utvsU0tgDjsnei5ZwnMguPO+2uOSc07YrKEF/cGmeizLbLAgzWiR5u9Taoh2R3DP7t0vPCmCejkhxQGpadxRUj57+S1G3JSqH9uLGYe/nx2eAwZMnE5P9Rya0KanlIqyEtnXHu3uwLKcKNw6dmCjDL62v63v2niImtDcEXLmBdPOvIAN6Wf9hqBsMA6IKZp9ailsWEjIRqETKyuBpp2QcIyjtAL6KpJU/+tH4z3dUCIlSdWB4J+9/FZHaYURjwsDAxNZiiwwDtBwaKq7cqaSrPs1kwz/7u1pCYnHAJSINkd4b8uu5/4HVB2JC+ZgjUzcXlgy57rbWVU1Bs82gcgC4xAQooR4a+aksNdIFI1IONhYjyCmjEs6OqgegcrF1/73/+t8a4PsTpaqQ3Dxl3zhyxXnXqIGsnsDTDYYBwFxqLd6DjESNBxMMRo70NnPcIyvcZjHPWFZqX9mTexAZ4pOwOzZ1l7zXU/lzNQJ76yC5Y0Dgexb8eW7ymaAymvAU8O9kZRQW7MW9GNpIrapUgpS9c72nc+sAdVqonUiRHRN8ebPueFuuNBxN9yxgtWNw0w4nCUVtilTUzQcSBQDTfUTuPkPusSevI5//WXvG38cZg4qFChafNqMZVcxWiwrl+RY3Tgg4dA194yZot2ZNC3CPp3BpvqURGScAfy9zbHz2Z9H9raINnticwdhrIWDNZffmDfnhIE5qCwDhlTO8l/eqloW54cyQixJWsAfam3Ckgxk1ES9BEKwLMcPdNWvW42k5FMGEKKGLtoddStWwkUaBmPFsuDdHrxIq3sOGAWw2d2VMxOlmrD3XpKj+/fGD+5PobHHHyy4+Do3vtH6l5cO2fDB5qDmnTTzyhu1UICpxbIJ1r5cFlNseVOcJeWMNhjgDVipEmpt0qPjSn8dDpQQ2ena/fyTgcb6FFrdJPirLr6WCT6ybMOHpY2DZaOas7RcySuAKZUh44D/FWzeBT16KxBN5oaPUGDHrx6CLYYpc1CgfNXn3rTKUVwGbZexk0Afa1jaOMw61l05E6eIQzEyVDXUsjtly9sEgs1BeQ9s2di8/lk5ZX2U2ZMrKj3u5vsgIkK7zgoWfXRY2ziYX3DPmJX0OijFoqwF+sJ7W7GsWIdFgOTD7W18aW0PSNWThrz7d1cuPm3W1d/JouTD0sZhForuiprEmEIFSDii+zvivQfYHo5xJc6PCApSdV3/9Mmf6OEgaxQPXRsSRTXQV/3Vb5R/aZnq780K5sPCxgHZKHCjzuIyoidlo0iSwm3NjJm2Vlucbbl0BRvr6389zO5KhJAei8296Z6CeScx/2F1Zsy6xgHZqK46SsqUvPxDslEc3LMbgrf1YjdbH+Vr37C+7a+/V7z5iUPYJvOBZWX+XQ85i6cZsXDqtjuLwcJKMCQQXXNVVOGUNT1sRiHU2sCy0WOu/spAcAXR0OmqX7e697OtqckHG3WxF5fNX7latDsSpnAzeaIMri2th1jXc5jwVM5KqgwhGwXmILKvFYE00DoJRwLgIkWixj9Zc4/q74XB/6T1YqIeCuTVLZh/58NQvCS2mi0G6xoHzM7LiquimuhDnXoKO93kaPe+eM+BCedGjwC2HsgZamnY/vh9WBTNsZfB3wdmLNBbtPSL8279EQjGQFtmvQAJJ1Kn52nSckuj+GUBsfVcecCNJmejWJIje1tAGmgqzq36ZV5/1zt/3/nMGhAEJQ9cwTSDv6fs7IuOu/leIxKBTf0gpbfWy7Go50BgHJq9sETJn5KajWIcamm0sjceag+yxerN65/d8+oLQPImbAiCg8TAPnqnn3/Z3JtW6dGIBf2HRY3D7Mi7ymeknIRicqah1sb+ZX6WB6VUcrl3rH24898bFN+h9iGq/t7Ki64C/xGLCoRYily36ln2CMbbXdNrUjeRi6IeDoU6Wlg2OuypjxYD2wGEJHnbz1bJvvyCeYtSjhYEcszfW3nhFVixbX/8fsQW0WSwRPVYwKqeg71H7unVbPfXwAtnP4z3dMcP7EeSbM1KZRhQWEBoaOrWB74XaNzBDpVKWHUH8UVU/T0VX75kwfcfZZu74xaZebEmzwFUkuR0uUor2FKUfgs2daORfW1aOIBBG2FFkmPYlBL2cSs2NdD74Q9vDrc3928SS4CZn5Z+/pxFP/ql4s3Tw0FmHxOcoFrSczD6y1Yw1TalmJ3DNeQ5kCiG2pqycdMBtG0dztiBzg/vuymyr214+wj0FsxbtPjhpz3Vs9VAz4Tz61Y0DsS6Ks6SctntIYmnLQFZQCAbtSQrcFSwoU5XZF/bB/feGOlolVyHxhfYkOwqnb74wadLP3+u2ncQyvWJG5uzonGYJYmrohrLCiMA+mEuhgu377FYMzYNsFPl3JHO9s33rAi1NKRswDXzDz0WEW32havWzLr6Zj0apro6USmIJY0DCEPsmV6TxI6D2goCc2x/B+xpyZp0NBWm/4h2d2y+54a++o9Tm3Ow/Eykum7EorOX37pw1WOyyztRC6WsaBzm0llXeRXVh1b0sWxUju7fpwZ6s9dzmAD7cLhUf8/me27cv+ktxTeFbTlL6BMhJCCk+ntLvnDOkkefLzzpVNXfy+xmXO/XuD7ZiMD62rIv315USvShETfwHECcN7ODGq132WmCGoZocxA19uGPvtv2t98DfwpI2mnGttH5HUXTFv3wqdprbiW6psci45mlWq49gQQQFTumTuvnExMXnCMUbGnsJ4gmuMobgzKTGgaWFIzFbWvu2fnMY5LTjcXUY35gWDweI2q89uvfWfzAOk9lrdrXA0nZuPSVrPcRZOMIrvJK0Z68cZbJOMKtTRM74ja2AIoPY9nl3v3Ckx89eAfRNTjuNIUiw9gMMfnzFi1Z/Wz1V68jalyPRsYhS7UiCUYpcVfOTF7zRTGWtFAw0tkG7LIlNT4ZORM4CZcSovjyOv755013Lw+1NDCXaaRoY6GKicCp6XO/tfLkB9Z6a2ar/oMwBtF/cmpmz36UR1nPc7DVBu6K6sS+KzQoZCl2sAuW6SRvassNUMNQfPmBpvr377p27xuvKb582IecfNA6tJkIUf19U+YvXvLIc7Vfv0WAcVw4UOwYET+WMw4Cu+i9ztKKZBkHARlHRytMJGf/rq1hAR0Dh9tQYx89fOf2J34ogFbZnRJiINkQRS0cFBCqvfaWpaufL1p8uhb0wzasY/C2WMw4EKKabi8sshVMTToWFFqbYqi1IeWs0BwDJQYSJdnl2fPK8+/ffa2/4VMlb8rAHNQQWKeaqP4ez4xZJ93/i/l3PeSYWjpQ646lHN9axgHLaHXNOa3ykAXniBIj1NIIIdaSstExAxuJU/IKAo31m+5e3vi7tdhm6z9PLgkIiZIei+qxSNk5Fy9d89uay1YIggCHe2A8VnSItYyDLZ013NNnYjFpWglhrEfC4b17cjLhOBQsxDhh2/qvHvrg3hvD7c2Kr2A4F4IRwlqgT2IH3i5d/XzJ58/RIyFGh4ij16VazDiAIxc9lTVJMymM/or3Hox1d4KMI8ddxwCLSoiAseLLP7Bl4/t3XN30h6exooAubrhChhqG6u/1VNUuvPfxE//7SW9NnervhS1Zo0tErGUc5sQYnKhyKHHe2d6/wiBruyppgw0uyC6voaqfPfXTzT+43t/wmZJXAM2XxENFgFeHRBWiTDhUfOpZSx557rib/9tWUGgmIhm7ECvxHKaMI3+KfWoJ1TU0qABjArBQW6OhxRHOhbXRaTEilOhIBBfSs23TpruuqV8HBxJCO5cAQZJocGa2oYX8AqVVX7lm6WMv1lx2A4gpDY29l+k9ryBYiecAGYemOkvLZbePpBy5SGmopSHtT17OAFyILrncAkINL/7y3duv7Hz7ddnl7k9Uk12pOT+s+ntll2fut1ctuHs1oxMzOYnGSr0VARHdcJXXiIotVcYRj4XbmjGW4OdpfwAy+MxY8SFwPCVFircgsrdly49v2fLjW0KtjYqvAImHRBmmC6GGEevuKj3j/PJzLtFD7HD1NF+XtXIOhATPjFlJHwXIRiU10AvLaC07/zh+gCxEVOyyy9359uvv337VzqfXGLGY7M07tJZhiQgm8eiUhUtTRPwjhIWMA2Qcdod7enUi0wXbOEDG0aH6e7JdxjFWgDSCEHOt9u7fPPnubZe3b1iPFUWGw02NlL6/Wdtlxg1ZxjjMbRx5UxzFyfOPBOrYcGuTEY0iNJb0X7bD7OgqvvxoV8e21Ss3f/+bB7a+J7t9os1ODYOlqwY1CLY7Dn70Xsrp7iOEVfaHwGnTsKm4XPHlp4jLQcaxZzd8IKw4bDyhYLUuVhTRZu/55IPeVdeXnHZezWXXe2vqTGkZtjn2vfnX9tdfAaeSUv2OAFYxDjb/qLun12CbHVbuDbI3GI6TDbU0pHCmHEMACRnoUimlHf94rXvzW2VnL5uyYIkgCAe3vtf++suUkMwisjWMA1wCQhh5qmqTvANbdKEF+yIdFt7GYQ2YnIfszSO6tueVZ1tee6FfrOpyZ2YZggDGkVmycngMCPuAxeq/1exfibcdnnPgOAFgacA9IozdlTMTGQ4qwEFd0ZaGeG83HI2QUbE+qUANHWEse339FR8IcknG79sYeA7GurA7zb7YJnLCjnglTDPLLq7fEpghgjQFqixQqWARybJoVxDG9uk1zmnTiZq6Gy7U2qhHw2zFhTGp7nSGMLcFjQVGN2UPC2sIjI1jEUkSEiUsyaIsY8UmKjZss0t2h2h3inan5HRJDpfkdIn937glu1N0OCWHU7Q5sM0u2mzwjWJLyqvZAEuwaSchBA5+HosXzDFyjMJzsOITYXHGxdcWLlgqOlyi3S7aHKLdIcoKVmxYVpAogsVA+xib/oIV3YzvZX5FgH8MeBpCUrX5LBsNNu/k2eiEYBTGwdStC1auLj3jfBKPmmHFPN2C3W/4nho6DG+BMSR32pNzkaEeW+IQbP+IW2+4w1qbiicPpMyctbmPt+ria0rPOB9kFrAQwcw6k+ZM4IfgLzIhKNixsXK0a2+8pxsmebJhU0uOIVOGlBWZhQtPIfHoQGoJ/eL+2DEYQUYBoHdkJdi8U4+Mx4wGx6EYRVhJG0ORBb7rTy8Pof4Z5wElu9ujR8Ntf3sZDvblbmMikKlxIJghOLD13WlnnK8G/OzKmQwnsaIYuM0D7oQJX8G5MAfD9I+mj0mIO9BUYk0BI7KvbcfaR/y7tklO6CdlyzEUuYQMSTAmX3O3b1hfuPAUMyGFmwc3neUZDKwYgVtNdZ2YmakWN+JxosWNWNT80qNh+IqEjVhEj4RBHBsJGdGoFg4Em3eBdJZ1Gs2/l0vve1YAOcrY2XoZoL+UxeXnXlq44BQBIz0aNqID9zgaNiLsxkfDg6ZgqDATTFSV6Fq/xRCY+0uUuzE3Az4G22xssDgTCRPHmGAUxmEqVynRw0xlhDF0ilkRa17ZYHJqhg82EIxZSBmIJv017FAlm+AgBihXjolDpjnHQOQQBGTKkPp/klK1MrbLvOWJ6Sj7byBGeKywMkZnHOZHfYyYfA6rYXTGkRG7xTGuGMWYT4bGAccoHTI3wWFBsGQPZ7ZfL0Pj0HXdbndIsswrTGsD6Zoai8XEjOYi0z5dEU6x0/WKGVVVtXWZNU04xhOU0uZdO9r2NEuwESk9rihtz0GIYXc4qmrrJEkinISwPERRrKqt6+7qVONpb2FMv/GWnvFxWAbp37i0PQcWxVg02rSrvrp2Dg8r1oeu68276mPRaAZhBTmmJR8GPjIYhtGfkMIut5E9hmMCgHRNi8WimSakGUGSJFWNx+OxjB7NMX5ACGXgM0ykHVZMUEqhAzu+q7g5MgFbm53JAzM2jkEbyexZObIC6VcrHJMGGYp9OCYDuOfgOCy4cXAcFhnOrXBMBnDPwcHDCkf6GN2UPUdOg4cVjiMkpBm0cjkmB7jn4OAJKUf64J6Dg3sOjvTBPQcH9xwc6YP3Vji45+BIH1zsw8E9B0f64NUKB/ccHOnj/wEctpKU3yaCHwAAAABJRU5ErkJggg==">
+<style>
+:root{--bg:#000;--panel:#1a1c1a;--line:#4a4d4a;--dim:#858285;--acc:#00e0ff;--teal:#31d6ce;--warn:#ffb500;--ok:#22e05a;--bad:#ff4038;--txt:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 0 0;display:flex;flex-direction:column}
+.num{font-family:"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:700}
+.lbl{font-size:11px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim)}
+.dim{color:var(--dim)}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.page{display:none}.page.on{display:block}
+.hr{height:1px;background:var(--line)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* Statuszeile */
+.status{padding:8px 12px}
+.status .row{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
+.status .row+.row{margin-top:4px;font-size:13px;color:var(--dim)}
+/* Hoehe | Timer */
+.at{display:flex}
+.at .l{flex:1;padding:10px 12px}.at .r{width:150px;padding:10px;border-left:1px solid var(--line)}
+.big{font-size:64px;line-height:1.05}
+.tim{font-size:40px;color:var(--acc)}
+.small{font-size:12px}
+.flight{display:flex;align-items:baseline;justify-content:space-between;padding:10px 12px;min-height:62px}
+.box{margin:12px 10px;border:1px solid var(--line)}
+.card{margin:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;gap:14px;align-items:center}
+.pl{display:flex;gap:8px;margin:6px 10px 0}
+.pl button{flex:1;padding:12px 4px;border-radius:6px;border:1.5px solid var(--acc);background:var(--panel);color:var(--txt);font:700 16px -apple-system,system-ui}
+.pl button.sel{background:var(--acc);color:#000}
+/* Schieberegler */
+.slide{position:relative;height:56px;margin:10px 10px 16px;border-radius:8px;border:2px solid var(--ok);background:var(--panel);overflow:hidden;touch-action:none}
+.slide .fill{position:absolute;left:0;top:0;bottom:0;opacity:.25}
+.slide .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1px}
+.slide .k{position:absolute;left:3px;top:3px;bottom:3px;width:56px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#000;font-size:20px;font-weight:900}
+.slide.off{opacity:.4}
+/* Listen */
+h2{font-size:28px;color:var(--acc);margin:12px 16px 6px}
+.sec{margin:14px 16px 4px}
+.list{margin:0 12px;background:var(--panel);border-radius:10px;overflow:hidden}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-top:1px solid #2a2d2a}
+.item:first-child{border-top:none}
+.foot{margin:6px 16px 0;font-size:12px;color:var(--dim)}
+button.btn{background:none;border:none;color:var(--acc);font:600 15px -apple-system,system-ui;padding:4px}
+button.btn.red{color:var(--bad)}
+.sw{position:relative;width:50px;height:30px;border-radius:15px;background:#3a3d3a;flex:none}
+.sw.on{background:var(--ok)}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on::after{left:22px}
+input[type=text]{flex:1;background:#000;border:1px solid var(--line);border-radius:6px;color:var(--txt);padding:8px;font-size:15px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+/* Tabbar */
+nav{display:flex;border-top:1px solid #222;background:#000;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;color:#8e8e93;padding:8px 0 6px;font:600 11px -apple-system,system-ui;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{color:var(--acc)}
+nav svg{width:24px;height:24px}
+/* Start-Overlay */
+#start{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;padding:24px;text-align:center}
+#start button{background:var(--acc);color:#000;border:none;border-radius:10px;padding:16px 28px;font:800 18px -apple-system,system-ui}
+.warnbox{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="start">
+  <svg viewBox="0 0 180 180" width="120" height="120"><rect width="180" height="180" rx="36" fill="#0b202d"/><path d="M20 152H160" stroke="#465f6e" stroke-width="4.2" stroke-linecap="round"/><path d="M24 140L50 138.5C56 110 60 78 68 60C72 50 77 46 80 45C88 50 100 70 116 93C128 110 140 118 158 128" fill="none" stroke="#4cc3ea" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="45" r="9.5" fill="#f0973a"/></svg>
+  <div class="num" style="font-size:26px;color:var(--acc)">F3K Tracker</div>
+  <div class="dim">Bridge (CodeCell) an der X18</div>
+  <button id="go">Bridge verbinden</button>
+  <div id="startmsg" class="dim small"></div>
+</div>
+
+<main>
+<!-- LIVE -->
+<section class="page on" id="p-live">
+  <div class="status">
+    <div class="row"><span><span class="dot" id="d-x18"></span><span id="t-x18">wartet auf Ethos</span></span><span class="dim num" id="t-date"></span></div>
+    <div class="row"><span id="t-rec"><span class="dot"></span>keine Bridge</span><span id="t-bat"></span></div>
+  </div>
+  <div class="hr"></div>
+  <div class="at">
+    <div class="l"><div class="lbl">Höhe&nbsp;&nbsp;m</div><div class="big num" id="v-alt">--</div>
+      <div><span class="lbl">Steigen</span> <span class="num" id="v-var">--</span></div></div>
+    <div class="r"><div class="lbl">Timer</div><div class="tim num" id="v-tim">--:--</div><div id="v-oth" class="small"></div></div>
+  </div>
+  <div class="hr"></div>
+  <div class="flight" id="flight"><span class="dim">noch kein Flug</span></div>
+  <div class="hr"></div>
+  <div class="box"><svg id="chart" viewBox="0 0 340 130" preserveAspectRatio="none" style="width:100%;height:130px;display:block"></svg></div>
+  <div class="card">
+    <svg id="compass" viewBox="-40 -40 80 80" width="70" height="70"></svg>
+    <div style="flex:1"><div class="lbl">Wind</div><div id="wind" class="dim">keine Windstation</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin:14px 10px 0"><span class="lbl">Flieger</span><span class="dim small" id="planehint"></span></div>
+  <div class="pl" id="planes"></div>
+  <div class="slide off" id="slide"><div class="fill"></div><div class="t"></div><div class="k"></div></div>
+</section>
+
+<!-- FLUEGE -->
+<section class="page" id="p-fl"><h2>Flüge</h2><div id="fl"></div></section>
+
+<!-- LOGS -->
+<section class="page" id="p-logs"><h2>Logs</h2>
+  <div class="sec" style="display:flex;justify-content:space-between"><span class="lbl">Auf der Bridge</span><span class="lbl" id="free"></span></div>
+  <div class="list" id="files"></div>
+  <div class="foot">Herunterladen speichert die Datei hier in der App. Mit „Teilen“ geht sie in Dateien, AirDrop oder direkt ins Flugbuch.</div>
+  <div class="sec"><span class="lbl">Gespeichert</span></div>
+  <div class="list" id="saved"></div>
+</section>
+
+<!-- BRIDGE -->
+<section class="page" id="p-br"><h2>Bridge</h2>
+  <div class="sec lbl">Verbindung</div><div class="list" id="conn"></div>
+  <div class="sec lbl">Aufzeichnung</div>
+  <div class="list"><div class="item"><span>Automatisch bei X18-Verbindung</span><div class="sw" id="sw-auto"></div></div></div>
+  <div class="sec lbl">Flieger</div><div class="list" id="plist"></div>
+  <div class="sec lbl">Ton &amp; Ansage</div>
+  <div class="list">
+    <div class="item"><span>Töne</span><div class="sw" id="sw-snd"></div></div>
+    <div class="item"><span>Vario-Ton (nur Steigen, im Flug)</span><div class="sw" id="sw-var"></div></div>
+    <div class="item"><span>Sprachansagen</span><div class="sw" id="sw-spk"></div></div>
+    <div class="item"><button class="btn" id="b-test">Ton testen</button></div>
+  </div>
+  <div class="foot">Töne und Ansagen gibt es nur bei eingeschaltetem Bildschirm, die Seite hält ihn wach.</div>
+  <div class="sec lbl">Protokoll</div>
+  <div class="list"><div class="item"><button class="btn" id="b-log">Protokoll teilen</button></div><div class="item mono dim" id="log" style="display:block;max-height:260px;overflow:auto"></div></div>
+  <div style="height:30px"></div>
+</section>
+</main>
+
+<nav>
+  <button class="on" data-p="p-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="9"/><path d="M12 13l4-4" stroke-linecap="round"/></svg>Live</button>
+  <button data-p="p-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Flüge</button>
+  <button data-p="p-logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6M9 17h6"/></svg>Logs</button>
+  <button data-p="p-br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12v9M8.5 8.5a5 5 0 0 1 7 0M5.5 5.5a9 9 0 0 1 13 0"/><circle cx="12" cy="12" r="1.5"/></svg>Bridge</button>
+</nav>
+
+<script>
+"use strict";
+// ---------- Protokoll der F3K Bridge (siehe bridge_proto.h) ----------
+const SVC="f3b10001-5a1e-4c3b-9f00-6272696467ff", LIVE="f3b10002-5a1e-4c3b-9f00-6272696467ff",
+      CMD="f3b10003-5a1e-4c3b-9f00-6272696467ff", FILE="f3b10004-5a1e-4c3b-9f00-6272696467ff";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("f3kb."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem("f3kb."+k,JSON.stringify(v))}catch(e){}}};
+
+const S={dev:null,live:null,cmd:null,file:null,connected:false,buf:"",
+  st:{x18:false,rec:false,file:"",mv:0,usb:false,free:0,up:0,auto:true,plane:""},
+  ch:{},val:{},alt:-1,tim:-1,clock:-1,vario:null,hist:[],last:[],
+  inFlight:false,fno:0,fStart:0,fMax:0,flights:[],wind:null,files:[],dl:null,dlData:[],
+  planes:store.get("planes",["Vortex 5","Falcon"]),plane:store.get("plane",""),
+  snd:store.get("snd",true),varOn:store.get("var",true),spk:store.get("spk",true),log:[],lastX18:false,battWarn:false,lastTh:0,planeChecked:false};
+
+function log(s){const t=new Date().toTimeString().slice(0,8);S.log.push(t+"  "+s);if(S.log.length>500)S.log.shift();
+  const el=$("log");el.textContent=S.log.slice(-150).reverse().join("\n")}
+
+// ---------- Formatierung ----------
+const n1=(v,d=1)=>v.toFixed(d).replace(".",",");
+const dur=s=>s<60?n1(s)+" s":(()=>{const t=Math.round(s);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+" min"})();
+const clk=s=>{const t=Math.round(s);return t>=3600?`${Math.floor(t/3600)}:${String(Math.floor(t/60)%60).padStart(2,"0")}:${String(t%60).padStart(2,"0")}`:`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`};
+const CL=["Norden","Nordnordost","Nordost","Ostnordost","Osten","Ostsüdost","Südost","Südsüdost","Süden","Südsüdwest","Südwest","Westsüdwest","Westen","Westnordwest","Nordwest","Nordnordwest"];
+const nice=n=>{const b=n.replace(/\.csv$/i,"");const m=b.match(/^(\d{2})(\d{2})(\d{2})_(\d{4,6})$/);return m?`${m[3]}.${m[2]}.${m[1]}-${m[4]}.CSV`:b.toUpperCase()+".CSV"};
+const pct=mv=>mv>=4150?100:mv<=3400?0:mv<3700?Math.floor((mv-3400)*45/300):Math.floor(45+(mv-3700)*55/450);
+
+// ---------- Ton & Sprache (Web Audio) ----------
+let ac=null,varioOsc=null,varioGain=null,varioTimer=null;
+function audioInit(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+  varioOsc=ac.createOscillator();varioGain=ac.createGain();varioGain.gain.value=0;varioOsc.type="sine";
+  varioOsc.connect(varioGain).connect(ac.destination);varioOsc.start()}
+function play(seq){if(!S.snd||!ac)return;let t=ac.currentTime+0.02;
+  for(const [f,d] of seq){if(f>0){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="sine";
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.35,t+0.01);g.gain.setValueAtTime(0.35,t+d-0.015);g.gain.linearRampToValueAtTime(0,t+d);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+0.02)}t+=d}}
+const T_START=[[988,.07],[0,.03],[1319,.1]],T_LOST=[[880,.15],[0,.05],[660,.15],[0,.05],[440,.3]],
+      T_OK=[[660,.08],[0,.03],[880,.08],[0,.03],[1175,.12]],T_TH=[[1047,.06],[0,.04],[1319,.06],[0,.04],[1568,.06],[0,.04],[2093,.12]],T_WARN=[[440,.2],[0,.1],[440,.2]];
+function vario(v){if(!ac)return;clearInterval(varioTimer);varioTimer=null;
+  if(S.snd&&S.varOn&&S.inFlight&&v!=null&&v>0.2){const f=Math.min(1400,600+v*150),per=Math.max(180,600-v*80);
+    varioOsc.frequency.value=f;let on=false;varioTimer=setInterval(()=>{on=!on;varioGain.gain.setTargetAtTime(on?0.3:0,ac.currentTime,0.005)},per/2)}
+  else varioGain.gain.setTargetAtTime(0,ac.currentTime,0.01)}
+function say(t){if(!S.spk||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=1.05;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("de"));if(v)u.voice=v;speechSynthesis.speak(u)}
+
+// ---------- Bildschirm wach halten ----------
+let wake=null;async function keepAwake(){try{if("wakeLock" in navigator)wake=await navigator.wakeLock.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){keepAwake();if(ac&&ac.state!=="running")ac.resume()}});
+
+// ---------- Bluetooth ----------
+async function connect(){
+  if(!navigator.bluetooth){$("startmsg").innerHTML='<div class="warnbox">Dieser Browser kann kein Bluetooth.<br>Bitte die Seite in der App <b>Bluefy</b> öffnen (kostenlos im App Store).</div>';return}
+  audioInit();keepAwake();
+  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}}catch(e){}   // Sprache freischalten (braucht Antippen)
+  try{
+    S.dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"A.LooK"}],optionalServices:[SVC]});
+    S.dev.addEventListener("gattserverdisconnected",onDisc);
+    $("start").style.display="none";
+    await gattConnect();
+  }catch(e){$("startmsg").textContent="Abgebrochen: "+e.message;log("requestDevice: "+e.message)}
+}
+async function gattConnect(){
+  try{
+    log("verbinde mit "+S.dev.name+" …");
+    const srv=await S.dev.gatt.connect();
+    const svc=await srv.getPrimaryService(SVC);
+    S.live=await svc.getCharacteristic(LIVE);S.cmd=await svc.getCharacteristic(CMD);S.file=await svc.getCharacteristic(FILE);
+    S.live.addEventListener("characteristicvaluechanged",onLive);
+    await S.live.startNotifications();
+    S.connected=true;S.buf="";S.planeChecked=false;S.files=[];log("Bridge verbunden");
+    await send("TIME,"+Math.floor(Date.now()/1000)+","+(-new Date().getTimezoneOffset()));
+    await send("LIST");render();
+  }catch(e){log("Verbinden fehlgeschlagen: "+e.message);setTimeout(()=>{if(!S.connected)gattConnect()},3000)}
+}
+function onDisc(){S.connected=false;S.st.x18=false;S.lastX18=false;render();log("Bridge getrennt");play(T_LOST);say("Verbindung zur Bridge verloren");
+  setTimeout(()=>{if(!S.connected)gattConnect()},1500)}
+let wq=Promise.resolve();
+function send(s){log("→ "+s);wq=wq.then(async()=>{if(!S.cmd)return;const d=new TextEncoder().encode(s);
+  try{S.cmd.writeValueWithResponse?await S.cmd.writeValueWithResponse(d):await S.cmd.writeValue(d)}catch(e){log("Senden: "+e.message)}});return wq}
+function onLive(ev){const v=ev.target.value;S.buf+=new TextDecoder().decode(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));
+  let i;while((i=S.buf.indexOf("\n"))>=0){const l=S.buf.slice(0,i);S.buf=S.buf.slice(i+1);if(l)handle(l)}}
+
+// ---------- Zeilen der Bridge ----------
+function handle(line){const p=line.split(",");const I=k=>parseInt(p[k]||"0")||0,D=k=>parseFloat(p[k]||"0")||0;
+  switch(p[0]){
+  case "H":log("Bridge "+p[1]);break;
+  case "S":{const s={x18:I(1)==1,rec:I(2)==1,file:p[3]||"",mv:I(4),usb:I(5)==1,free:I(6),up:I(7),auto:I(8)==1,plane:p[9]||""};
+    if(s.x18!==S.lastX18){play(s.x18?T_OK:T_LOST);if(!s.x18&&S.lastX18)say("Verbindung zur Fernsteuerung verloren");log(s.x18?"X18 verbunden":"X18 getrennt");S.lastX18=s.x18}
+    if(!s.usb&&s.mv>0&&pct(s.mv)<15&&!S.battWarn){S.battWarn=true;play(T_WARN);say("Bridge Akku schwach")}
+    if(s.usb||pct(s.mv)>25)S.battWarn=false;
+    if(!S.planeChecked){S.planeChecked=true;if(!s.plane&&S.plane)send("PLANE,"+S.plane);else if(s.plane){S.plane=s.plane;store.set("plane",S.plane)}}
+    S.st=s;break}
+  case "M":S.ch[I(1)]={layout:I(2),unit:p[3]||"",icon:I(4),isTime:p[5]==="t"};break;
+  case "R":S.alt=I(1);S.tim=I(2);if(S.alt<0&&S.tim<0){S.ch={};S.val={};S.hist=[];S.last=[]}break;
+  case "V":{const ch=I(2),v=D(3),t=I(1)/1000;S.val[ch]=v;if(ch===S.alt)altSample(t,v);break}
+  case "C":S.clock=I(1);break;
+  case "W":{const w={sp:D(1),gu:D(2),dir:D(3),temp:D(4),fl:I(5),rssi:I(6),at:Date.now()};
+    if((w.fl&1)&&Date.now()-S.lastTh>60000){S.lastTh=Date.now();play(T_TH);say("Thermik")}S.wind=w;break}
+  case "FS":S.inFlight=true;S.fno=I(1);S.fStart=Date.now();S.fMax=0;play(T_START);log("Flug "+S.fno+" gestartet");break;
+  case "FE":{S.inFlight=false;vario(null);const f={id:I(1),dur:D(2),launch:D(3),max:D(4),timer:I(5)==1,end:Date.now()};
+    S.flights=S.flights.filter(x=>x.id!==f.id);S.flights.unshift(f);log(`Flug ${f.id}: ${dur(f.dur)}, Abwurf ${n1(f.launch)} m`);
+    const s=Math.round(f.dur);say(`Flug ${f.id}: ${s>=60?Math.floor(s/60)+" Minute"+(Math.floor(s/60)==1?"":"n")+" "+(s%60):s+" Sekunden"}. Abwurf ${Math.round(f.launch)} Meter.`);break}
+  case "L":if(p.length>=4){S.files=S.files.filter(f=>f.name!==p[1]);S.files.push({name:p[1],size:I(2),open:I(3)==1})}break;
+  case "LE":S.files.sort((a,b)=>b.name.localeCompare(a.name));break;
+  case "G":readFile(p[1],I(2));break;
+  case "I":log("Bridge: "+p.slice(1).join(","));break;
+  default:log("? "+line)}
+  render()}
+function altSample(t,h){const L=S.hist;if(L.length&&t<L[L.length-1].t-1){S.hist=[];S.last=[]}
+  S.hist.push({t,h});S.hist=S.hist.filter(p=>p.t>=t-180);if(S.inFlight&&h>S.fMax)S.fMax=h;
+  S.last.push({t,h});S.last=S.last.filter(p=>p.t>=t-3);const f=S.last.find(p=>t-p.t<=2.5);if(f&&t-f.t>=1)S.vario=(h-f.h)/(t-f.t);
+  vario(S.vario)}
+
+// ---------- Logs ----------
+async function readFile(name,size){S.dl={name,size,got:0};S.dlData=[];render();
+  try{for(;;){const v=await S.file.readValue();if(v.byteLength===0)break;S.dlData.push(new Uint8Array(v.buffer.slice(v.byteOffset,v.byteOffset+v.byteLength)));
+      S.dl.got+=v.byteLength;renderLogs()}
+    const txt=new TextDecoder().decode(concat(S.dlData));const saved=store.get("saved",[]);
+    const nn=nice(name);const i=saved.findIndex(s=>s.name===nn);const rec={name:nn,data:txt,at:Date.now()};if(i>=0)saved[i]=rec;else saved.unshift(rec);
+    store.set("saved",saved);log(`gespeichert: ${nn} (${txt.length} B)`)}
+  catch(e){log("Download: "+e.message)}
+  S.dl=null;renderLogs()}
+const concat=a=>{const n=a.reduce((s,x)=>s+x.length,0),o=new Uint8Array(n);let k=0;for(const x of a){o.set(x,k);k+=x.length}return o};
+async function shareSaved(rec){const blob=new Blob([rec.data],{type:"text/csv"});
+  try{const f=new File([blob],rec.name,{type:"text/csv"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:rec.name});return}}catch(e){if(e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=rec.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+
+// ---------- Darstellung ----------
+const dot=c=>`<span class="dot" style="background:${c}"></span>`;
+const fmtDate=new Intl.DateTimeFormat("de-AT",{weekday:"short",day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});
+function render(){renderLive();renderFlights();renderLogs();renderBridge()}
+function renderLive(){const st=S.st,cs=getComputedStyle(document.documentElement),C=k=>cs.getPropertyValue(k).trim();
+  $("d-x18").style.background=st.x18?C("--ok"):C("--warn");$("t-x18").textContent=st.x18?"Ethos verbunden":"wartet auf Ethos";
+  $("t-date").textContent=fmtDate.format(new Date()).replace(",","");
+  $("t-rec").innerHTML=st.rec?dot(C("--bad"))+`<span style="color:var(--bad)">REC ${nice(st.file).replace(".CSV","")}</span>`
+    :dot(S.connected?C("--acc"):C("--line"))+(S.connected?"Bridge bereit":"keine Bridge");
+  $("t-bat").innerHTML=S.connected?`<span style="color:${!st.usb&&pct(st.mv)<20?C("--bad"):"inherit"}">${st.usb?"⚡ ":""}${pct(st.mv)} %</span>`:"";
+  $("v-alt").textContent=S.alt>=0&&S.val[S.alt]!=null?n1(S.val[S.alt]):"--";
+  const vv=S.vario;$("v-var").textContent=vv==null?"--":(vv>=0?"+":"")+n1(vv)+" m/s";$("v-var").style.color=vv>0.2?C("--ok"):vv<-0.5?C("--warn"):"";
+  $("v-tim").textContent=S.tim>=0&&S.val[S.tim]!=null?clk(S.val[S.tim]):"--:--";
+  const oth=Object.keys(S.ch).map(Number).filter(c=>c!==S.alt&&c!==S.tim&&S.val[c]!=null).slice(0,3);
+  $("v-oth").innerHTML=oth.map(c=>{const ch=S.ch[c],v=S.val[c];return `${lab(ch)} ${ch.isTime?clk(v):n1(v,2)+" "+ch.unit}`}).join("<br>");
+  const fl=$("flight");
+  if(S.inFlight)fl.innerHTML=`<span class="num" style="font-size:30px;color:var(--warn)">FLUG ${clk((Date.now()-S.fStart)/1000)}</span><span class="num" style="font-size:16px">Max ${n1(S.fMax)} m</span>`;
+  else if(S.flights.length){const f=S.flights[0];fl.innerHTML=`<div><div class="lbl">Letzter Flug ${f.id}</div><div class="num" style="font-size:30px;color:var(--teal)">${dur(f.dur)}</div></div><div class="small" style="text-align:right">Abwurf ${n1(f.launch)} m<br><span class="dim">Max ${n1(f.max)} m · ${S.flights.length} Flüge</span></div>`}
+  else fl.innerHTML='<span class="dim">noch kein Flug</span>';
+  chart();windCard();planes();slider()}
+function lab(c){if(c.isTime)return"Timer";return({m:"Höhe",V:"Spannung","m/s":"Vario",dB:"RSSI",A:"Strom",mAh:"Kapazität","km/h":"Speed","%":"Prozent"})[c.unit]||"Wert"}
+function chart(){const svg=$("chart"),P=S.hist,W=340,H=130;if(P.length<2){svg.innerHTML=`<text x="170" y="70" text-anchor="middle" fill="#4a4d4a" font-size="14">Höhenverlauf (letzte 3 min)</text>`;return}
+  const t0=P[0].t,t1=Math.max(P[P.length-1].t,t0+1),lo=Math.min(0,...P.map(p=>p.h)),hi=Math.max(lo+10,...P.map(p=>p.h));
+  const x=t=>4+(t-t0)/(t1-t0)*(W-8),y=h=>H-4-(h-lo)/(hi-lo)*(H-8);let d=`M${x(P[0].t)},${y(P[0].h)}`;
+  for(let i=1;i<P.length;i++)d+=`L${x(P[i].t)},${y(P[i-1].h)}L${x(P[i].t)},${y(P[i].h)}`;
+  svg.innerHTML=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#4a4d4a"/><path d="${d}" fill="none" stroke="#00e0ff" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="${W-4}" y="12" text-anchor="end" fill="#858285" font-size="10">${Math.round(hi)} m</text>`}
+function windCard(){const w=S.wind,cp=$("compass");let arrow="";const age=w?(Date.now()-w.at)/1000:1e9;
+  if(w&&(w.fl&8)&&age<30)arrow=`<g transform="rotate(${w.dir})"><path d="M0,-16 L0,14 M-7,6 L0,15 L7,6" stroke="#ffb500" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  cp.innerHTML=`<circle r="34" fill="none" stroke="#4a4d4a" stroke-width="2"/>`+["N","O","S","W"].map((l,i)=>`<text transform="rotate(${i*90}) translate(0,-25)" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="${i?"#858285":"#00e0ff"}">${l}</text>`).join("")+arrow;
+  if(!w){$("wind").innerHTML='<span class="dim">keine Windstation</span>';return}
+  $("wind").innerHTML=`<span class="num" style="font-size:28px">${n1(w.sp)}</span> <span class="dim small">m/s</span> <span class="num" style="margin-left:6px">Böe ${n1(w.gu)}</span>`+
+   ((w.fl&8)?`<div class="small">aus ${CL[Math.round(w.dir/22.5)%16]} (${Math.round(w.dir)}°)</div>`:"")+
+   `<div class="small">${(w.fl&2)?n1(w.temp)+" °C · ":""}${(w.fl&1)?'<b style="color:var(--warn)">THERMIK</b> · ':""}<span style="color:${age<10?"var(--dim)":"var(--warn)"}">${age<5?"live":"vor "+Math.round(age)+" s"}</span></div>`}
+const curPlane=()=>S.connected&&S.st.plane?S.st.plane:S.plane;
+function selectPlane(p){if(p===curPlane())return;S.plane=p;S.st.plane=p;store.set("plane",p);send("PLANE,"+p);render()}
+function planes(){$("planehint").textContent=S.st.rec?"neue Auswahl = neue Sitzung":"";
+  $("planes").innerHTML=S.planes.map((p,i)=>`<button data-i="${i}" class="${p===curPlane()?"sel":""}">${esc(p)}</button>`).join("");
+  $("planes").querySelectorAll("button").forEach(b=>b.onclick=()=>selectPlane(S.planes[+b.dataset.i]))}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+
+// Schieberegler START / STOPP
+let slState=null,drag=0,dragging=false,done=false;
+function slider(){const el=$("slide"),rec=S.st.rec,col=rec?"var(--bad)":"var(--ok)";
+  el.classList.toggle("off",!S.connected);
+  if(slState!==rec){slState=rec;drag=0;done=false}
+  el.style.borderColor=col;el.querySelector(".fill").style.background=col;el.querySelector(".k").style.background=col;
+  el.querySelector(".t").textContent=rec?"Zum STOPPEN schieben":"Zum STARTEN schieben";el.querySelector(".k").textContent=done?"✓":(rec?"■":"●");posSlider()}
+function posSlider(){const el=$("slide"),max=el.clientWidth-62;el.querySelector(".k").style.transform=`translateX(${drag}px)`;
+  el.querySelector(".fill").style.width=(drag+62)+"px";el.querySelector(".t").style.opacity=1-0.8*drag/Math.max(max,1)}
+(()=>{const el=$("slide");let x0=0;
+  el.addEventListener("pointerdown",e=>{if(!S.connected||done)return;dragging=true;x0=e.clientX-drag;el.setPointerCapture(e.pointerId)});
+  el.addEventListener("pointermove",e=>{if(!dragging)return;const max=el.clientWidth-62;drag=Math.min(max,Math.max(0,e.clientX-x0));posSlider()});
+  const end=()=>{if(!dragging)return;dragging=false;const max=el.clientWidth-62;
+    if(drag>max*0.9){drag=max;done=true;send(S.st.rec?"STOP":"START");if(navigator.vibrate)navigator.vibrate(30);slider();
+      setTimeout(()=>{if(done){done=false;drag=0;slider()}},3000)}else{drag=0;posSlider()}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)})();
+
+function renderFlights(){const F=S.flights,el=$("fl");if(!F.length){el.innerHTML='<div class="list"><div class="item dim">Noch keine Flüge in dieser Sitzung. Die Bridge erkennt Flüge am Ethos-Flugtimer – wie der Tracker.</div></div>';return}
+  const best=F.reduce((a,b)=>b.dur>a.dur?b:a).id,avg=k=>F.reduce((s,f)=>s+f[k],0)/F.length;
+  el.innerHTML=`<div class="sec lbl">Sitzung</div><div class="list"><div class="item"><span class="dim">Flüge</span><span class="num">${F.length}</span></div><div class="item"><span class="dim">Ø Flugzeit</span><span class="num" style="color:var(--teal)">${dur(avg("dur"))}</span></div><div class="item"><span class="dim">Ø Abwurf</span><span class="num">${n1(avg("launch"))} m</span></div></div>
+  <div class="sec lbl">Einzelflüge</div><div class="list">`+F.map(f=>`<div class="item"><span class="num" style="color:var(--acc);width:28px">${f.id}</span><div style="flex:1"><div class="num" style="font-size:22px;color:var(--teal)">${dur(f.dur)}</div><div class="small dim">Abwurf ${n1(f.launch)} m · max ${n1(f.max)} m</div></div>${f.id===best?'<span style="color:var(--warn)">★</span>':""}<span class="small dim">${new Date(f.end).toTimeString().slice(0,5)}</span></div>`).join("")+
+  `</div><div class="item"><button class="btn" id="b-clr">Leeren</button></div>`;$("b-clr").onclick=()=>{S.flights=[];render()}}
+function renderLogs(){$("free").textContent=S.connected?S.st.free+" kB frei":"";
+  const fl=$("files");if(!S.connected){fl.innerHTML='<div class="item dim">Bridge nicht verbunden</div>'}
+  else fl.innerHTML=(S.files.length?"":'<div class="item dim">keine Logs</div>')+S.files.map((f,i)=>`<div class="item"><div><div class="mono" style="font-size:14px;color:#fff">${nice(f.name)}</div><div class="small" style="color:${f.open?"var(--bad)":"var(--dim)"}">${Math.round(f.size/1024)} kB${f.open?" · REC":""}</div></div>`+
+    (S.dl&&S.dl.name===f.name?`<span class="num small" style="color:var(--acc)">${Math.round(100*S.dl.got/Math.max(1,S.dl.size))} %</span>`:`<span><button class="btn" data-g="${i}">⬇︎ Laden</button>${f.open?"":`<button class="btn red" data-x="${i}">✕</button>`}</span>`)+`</div>`).join("")+
+    (S.connected?'<div class="item"><button class="btn" id="b-list">↻ Aktualisieren</button></div>':"");
+  fl.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{if(!S.dl)send("GET,"+S.files[+b.dataset.g].name)});
+  fl.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const f=S.files[+b.dataset.x];if(confirm(nice(f.name)+" auf der Bridge löschen?")){S.files=[];send("DEL,"+f.name)}});
+  if($("b-list"))$("b-list").onclick=()=>{S.files=[];send("LIST")};
+  const sv=store.get("saved",[]),se=$("saved");
+  se.innerHTML=sv.length?sv.map((s,i)=>`<div class="item"><div><div class="mono" style="font-size:14px;color:#fff">${esc(s.name)}</div><div class="small dim">${s.data.length<1024?s.data.length+" B":Math.round(s.data.length/1024)+" kB"}</div></div><span><button class="btn" data-s="${i}">Teilen</button><button class="btn red" data-d="${i}">✕</button></span></div>`).join(""):'<div class="item dim">noch keine</div>';
+  se.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>shareSaved(sv[+b.dataset.s]));
+  se.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(confirm(sv[+b.dataset.d].name+" hier löschen?")){sv.splice(+b.dataset.d,1);store.set("saved",sv);renderLogs()}})}
+function renderBridge(){const st=S.st;
+  $("conn").innerHTML=`<div class="item"><span class="dim">Bridge</span><span style="color:${S.connected?"var(--ok)":"var(--warn)"}">${S.connected?"verbunden":"nicht verbunden"}</span></div>
+   <div class="item"><span class="dim">X18</span><span style="color:${st.x18?"var(--ok)":"var(--warn)"}">${st.x18?"verbunden":"nicht verbunden"}</span></div>`+
+   (S.connected?`<div class="item"><span class="dim">Akku Bridge</span><span class="num">${pct(st.mv)} % · ${n1(st.mv/1000,2)} V${st.usb?" · USB":""}</span></div><div class="item"><span class="dim">Speicher frei</span><span class="num">${st.free} kB</span></div>`:
+   `<div class="item"><button class="btn" id="b-con">Bridge verbinden</button></div>`);
+  if($("b-con"))$("b-con").onclick=connect;
+  sw("sw-auto",st.auto);sw("sw-snd",S.snd);sw("sw-var",S.varOn);sw("sw-spk",S.spk);
+  $("plist").innerHTML=S.planes.map((p,i)=>`<div class="item"><span onclick="selectPlane(S.planes[${i}])" style="flex:1">${esc(p)} ${p===curPlane()?'<span style="color:var(--acc)">✓</span>':""}</span>${S.planes.length>1?`<button class="btn red" data-r="${i}">Entfernen</button>`:""}</div>`).join("")+
+   `<div class="item"><input type="text" id="np" placeholder="weiteren Flieger hinzufügen"><button class="btn" id="b-add">Hinzufügen</button></div>`;
+  $("plist").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.planes.splice(+b.dataset.r,1);store.set("planes",S.planes);render()});
+  $("b-add").onclick=()=>{const v=$("np").value.trim();if(v&&!S.planes.includes(v)){S.planes.push(v);store.set("planes",S.planes);render()}}}
+function sw(id,on){$(id).classList.toggle("on",!!on)}
+$("sw-auto").onclick=()=>send("AUTO,"+(S.st.auto?0:1));
+$("sw-snd").onclick=()=>{S.snd=!S.snd;store.set("snd",S.snd);vario(null);render()};
+$("sw-var").onclick=()=>{S.varOn=!S.varOn;store.set("var",S.varOn);vario(null);render()};
+$("sw-spk").onclick=()=>{S.spk=!S.spk;store.set("spk",S.spk);render()};
+$("b-test").onclick=()=>{audioInit();if(ac.state!=="running")ac.resume();play(T_START);say("Flug 1: 1 Minute 23. Abwurf 38 Meter.")};
+$("b-log").onclick=()=>shareSaved({name:"F3K_Bridge_Protokoll.txt",data:S.log.join("\n")});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p));render()});
+$("go").onclick=connect;
+setInterval(renderLive,500);
+render();
+</script>
+</body>
+</html>
