@@ -114,6 +114,8 @@ nav svg{width:24px;height:24px}
   <div class="foot">Herunterladen speichert die Datei hier in der App. „Ansehen“ öffnet sie direkt im Flugbuch, „Teilen“ schickt sie in Dateien oder per AirDrop.</div>
   <div class="sec"><span class="lbl">Gespeichert</span></div>
   <div class="list" id="saved"></div>
+  <div class="list" style="margin-top:10px"><div class="item"><button class="btn" id="b-arch">Neue Logs ins NAS sichern</button><span class="small dim" id="archinfo"></span></div></div>
+  <div class="foot">Öffnet das Teilen-Menü mit allen noch nicht gesicherten Logs. Dort „In Dateien sichern“, dann beim ersten Mal den NAS-Ordner <b>Sandro › Daten › Flugbuch › Bridge-Logs</b> wählen – iOS merkt sich den Ordner. Die Dateien heißen z. B. F3K_2026-12-22_1629_Vortex-5.csv und sortieren sich von selbst nach Datum.</div>
 </section>
 
 <!-- FLUGBUCH (Auswertung, gleiche Daten wie „Gespeichert“) -->
@@ -270,9 +272,26 @@ async function readFile(name,size){S.dl={name,size,got:0};S.dlData=[];render();
   catch(e){log("Download: "+e.message)}
   S.dl=null;renderLogs()}
 const concat=a=>{const n=a.reduce((s,x)=>s+x.length,0),o=new Uint8Array(n);let k=0;for(const x of a){o.set(x,k);k+=x.length}return o};
-async function shareSaved(rec){const blob=new Blob([rec.data],{type:"text/csv"});
-  try{const f=new File([blob],rec.name,{type:"text/csv"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:rec.name});return}}catch(e){if(e.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=rec.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+// Ablage-Name aus dem Log selbst: F3K_2026-12-22_1629_Vortex-5.csv (Datum aus #DATE, Uhrzeit aus dem Dateinamen, Flieger aus #PLANE)
+function archName(rec){const t=rec.data||"";const dm=t.match(/^#DATE,(\d{4})-(\d{2})-(\d{2})/m),pm=t.match(/^#PLANE,([^\r\n]*)/m);
+  let d=dm?`${dm[1]}-${dm[2]}-${dm[3]}`:"",hm="";const m=String(rec.name).match(/^(\d{2})\.(\d{2})\.(\d{2})-(\d{4})/);
+  if(m){if(!d)d=`20${m[3]}-${m[2]}-${m[1]}`;hm=m[4]}
+  if(!d){const x=new Date(rec.at||Date.now()),z=n=>String(n).padStart(2,"0");d=`${x.getFullYear()}-${z(x.getMonth()+1)}-${z(x.getDate())}`;
+    if(!hm)hm=String(rec.name).replace(/\.csv$/i,"").replace(/[^\w-]/g,"")}
+  const pl=(pm?pm[1]:"").trim().replace(/\s+/g,"-").replace(/[^\w\-äöüÄÖÜß]/g,"");
+  return ["F3K",d,hm,pl].filter(Boolean).join("_")+".csv"}
+const archKey=r=>r.name+"|"+(r.data||"").length;
+function isArch(r){return store.get("arch",[]).includes(archKey(r))}
+function markArch(list){const a=new Set(store.get("arch",[]));list.forEach(r=>a.add(archKey(r)));store.set("arch",[...a].slice(-500))}
+function csvFile(rec){return new File([new Blob([rec.data],{type:"text/csv"})],archName(rec),{type:"text/csv"})}
+async function shareFiles(recs){const files=recs.map(csvFile);
+  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:files.length>1?files.length+" Flug-Logs":files[0].name});return true}}catch(e){if(e.name==="AbortError")return false}
+  for(const f of files){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();
+    await new Promise(r=>setTimeout(r,400));setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+  return true}
+async function shareSaved(rec){if(await shareFiles([rec])){markArch([rec]);renderLogs()}}
+async function archiveNew(){const sv=store.get("saved",[]).filter(r=>!isArch(r));if(!sv.length)return;
+  if(await shareFiles(sv)){markArch(sv);log(`${sv.length} Log(s) zum Sichern übergeben`);renderLogs()}}
 
 // ---------- Darstellung ----------
 const dot=c=>`<span class="dot" style="background:${c}"></span>`;
@@ -345,9 +364,11 @@ function renderLogs(){$("free").textContent=S.connected?S.st.free+" kB frei":"";
   fl.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const f=S.files[+b.dataset.x];if(confirm(nice(f.name)+" auf der Bridge löschen?")){S.files=[];send("DEL,"+f.name)}});
   if($("b-list"))$("b-list").onclick=()=>{S.files=[];send("LIST")};
   const sv=store.get("saved",[]),se=$("saved");
-  se.innerHTML=sv.length?sv.map((s,i)=>`<div class="item"><div><div class="mono" style="font-size:14px;color:#fff">${esc(s.name)}</div><div class="small dim">${s.data.length<1024?s.data.length+" B":Math.round(s.data.length/1024)+" kB"}</div></div><span><button class="btn" data-v="${i}">Ansehen</button><button class="btn" data-s="${i}">Teilen</button><button class="btn red" data-d="${i}">✕</button></span></div>`).join(""):'<div class="item dim">noch keine</div>';
+  se.innerHTML=sv.length?sv.map((s,i)=>`<div class="item"><div><div class="mono" style="font-size:14px;color:#fff">${esc(s.name)}</div><div class="small dim">${s.data.length<1024?s.data.length+" B":Math.round(s.data.length/1024)+" kB"} · ${isArch(s)?'<span style="color:var(--ok)">✓ gesichert</span>':'<span style="color:var(--warn)">noch nicht gesichert</span>'}</div><div class="small dim mono">${esc(archName(s))}</div></div><span><button class="btn" data-v="${i}">Ansehen</button><button class="btn" data-s="${i}">Teilen</button><button class="btn red" data-d="${i}">✕</button></span></div>`).join(""):'<div class="item dim">noch keine</div>';
   se.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>shareSaved(sv[+b.dataset.s]));
   se.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>openFlugbuch(sv[+b.dataset.v].name));
+  const nNew=sv.filter(r=>!isArch(r)).length;$("archinfo").textContent=sv.length?(nNew?nNew+" neu":"alle gesichert"):"";
+  $("b-arch").disabled=!nNew;$("b-arch").style.opacity=nNew?1:.4;$("b-arch").onclick=archiveNew;
   se.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(confirm(sv[+b.dataset.d].name+" hier löschen?")){sv.splice(+b.dataset.d,1);store.set("saved",sv);renderLogs()}})}
 function renderBridge(){const st=S.st;
   $("conn").innerHTML=`<div class="item"><span class="dim">Bridge</span><span style="color:${S.connected?"var(--ok)":"var(--warn)"}">${S.connected?"verbunden":"nicht verbunden"}</span></div>
