@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<title>Ruderweg</title>
+<style>
+  :root { --o:#d9480f; --o2:#ff7a1a; --ink:#1d1a17; --mut:#6b635b; --line:#e4ddd5; --bg:#fff; --soft:#fbf5ef; color-scheme:light; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 -apple-system,system-ui,sans-serif; }
+  main { max-width:460px; margin:0 auto; padding:calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; }
+  h1 { font-size:20px; margin:0; font-weight:700; }
+  #info { font-size:14px; color:var(--mut); }
+  button { font:inherit; font-weight:600; min-height:52px; border-radius:12px; border:1.5px solid var(--line); background:#fff; color:var(--ink); padding:0 16px; touch-action:manipulation; }
+  button.haupt { background:var(--o); border-color:var(--o); color:#fff; }
+  button:disabled { opacity:.4; }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  #anzeige { background:var(--soft); border-radius:18px; padding:8px 16px 16px; margin:8px 0 12px; }
+  #bild { display:block; width:100%; height:auto; }
+  #mm { font-size:76px; line-height:1; font-weight:750; letter-spacing:-2px; text-align:center; font-variant-numeric:tabular-nums; }
+  #mm small { font-size:26px; font-weight:600; letter-spacing:0; color:var(--mut); }
+  #richtung { text-align:center; color:var(--mut); font-variant-numeric:tabular-nums; margin-top:6px; }
+  #hinweis { border-left:4px solid var(--o); background:#fff4ea; padding:10px 12px; border-radius:6px; margin:0 0 12px; }
+  .zwei { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .spitzen { display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:center; margin:16px 0; }
+  .spitzen span { display:block; font-size:14px; color:var(--mut); }
+  .spitzen b { font-size:24px; font-variant-numeric:tabular-nums; }
+  .tiefe { border-top:1px solid var(--line); padding-top:14px; }
+  .tiefe label { display:flex; justify-content:space-between; align-items:baseline; }
+  .tiefe output { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .regler { display:grid; grid-template-columns:52px 1fr 52px; gap:12px; align-items:center; margin-top:8px; }
+  .regler button { padding:0; font-size:24px; }
+  input[type=range] { width:100%; accent-color:var(--o); height:44px; margin:0; }
+  #dreh { margin-top:16px; width:100%; }
+  #start p, #lernen p { margin:0 0 14px; }
+  #start, #lernen { margin-top:12px; }
+  #lernen { background:var(--soft); border-radius:18px; padding:18px 16px; }
+  #lernen h2 { font-size:20px; margin:0 0 8px; }
+  .balken { height:10px; border-radius:5px; background:var(--line); overflow:hidden; margin:0 0 16px; }
+  .balken i { display:block; height:100%; width:0; background:var(--o2); }
+  #start button { width:100%; }
+  nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--soft); border-radius:14px; padding:4px; margin:8px 0 12px; }
+  nav button { border:0; background:none; min-height:44px; }
+  #sSchirm { background:var(--ink); color:#fff; border-radius:18px; padding:14px 16px 10px; }
+  #sSchirm canvas { display:block; width:100%; height:64px; margin-top:8px; }
+  .zeile { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:15px; color:#d3cbc2; font-variant-numeric:tabular-nums; }
+  #sWert { font-size:60px; line-height:1.05; font-weight:750; letter-spacing:-1.5px; text-align:center; font-variant-numeric:tabular-nums; }
+  #sWert small { font-size:22px; letter-spacing:0; color:#d3cbc2; }
+  #sKnopf { display:block; width:216px; height:216px; margin:14px auto 8px; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; border-radius:50%; }
+  #sKnopf[aria-disabled=true] { opacity:.35; }
+  #sMitte { width:100%; }
+  .drei { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px; }
+  .vier { grid-template-columns:1.3fr 1fr 1fr 1.3fr; }
+  .drei button { padding:0 4px; }
+  .wahl { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; }
+  .wahl div { display:flex; gap:6px; }
+  .wahl button { min-height:44px; padding:0 11px; min-width:48px; }
+  #sEin { width:100%; margin-top:12px; }
+  .feld { border-top:1px solid var(--line); margin-top:16px; padding-top:14px; }
+  .feld label { display:flex; justify-content:space-between; align-items:baseline; }
+  .feld output { font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
+  button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Ruderweg</h1><span id="info" role="status">Nicht verbunden</span></header>
+
+  <div id="hinweis" role="alert" hidden></div>
+
+  <section id="start">
+    <p>Board einschalten und mit dem iPhone verbinden. In der Liste heißt es „Ruderweg“.</p>
+    <button class="haupt" id="verbinden">Verbinden</button>
+  </section>
+
+  <nav id="reiter" hidden>
+    <button id="rMessen" aria-pressed="true">Ruderweg</button>
+    <button id="rServo" aria-pressed="false">Servotester</button>
+  </nav>
+
+  <section id="lernen" hidden>
+    <h2 id="lTitel"></h2>
+    <p id="lText"></p>
+    <div class="balken"><i id="lBalken"></i></div>
+    <div class="zwei">
+      <button id="lAbbruch">Abbrechen</button>
+      <button class="haupt" id="lWeiter">Weiter</button>
+    </div>
+  </section>
+
+  <section id="messen" hidden>
+    <div id="anzeige">
+      <svg id="bild" viewBox="0 0 360 150" aria-hidden="true">
+        <path d="M16 78 C16 52 70 44 120 47 C170 50 205 58 232 65 L232 88 C200 90 90 96 50 94 C26 92 16 88 16 78Z" fill="#fff" stroke="#1d1a17" stroke-width="2.5"/>
+        <line x1="238" y1="76" x2="348" y2="76" stroke="#b9aea3" stroke-width="2" stroke-dasharray="5 5"/>
+        <g id="ruder"><path d="M238 65 L342 75 Q345 76 342 77.5 L238 88 Q232 76.5 238 65Z" fill="#ff7a1a" stroke="#1d1a17" stroke-width="2.5" stroke-linejoin="round"/></g>
+        <circle cx="238" cy="76.5" r="4" fill="#1d1a17"/>
+      </svg>
+      <div id="mm"><span id="mmWert">0,0</span> <small>mm</small></div>
+      <div id="richtung">neutral</div>
+    </div>
+
+    <div class="zwei">
+      <button class="haupt" id="null">Null setzen</button>
+      <button id="neu">Ruder einlernen</button>
+    </div>
+
+    <div class="spitzen">
+      <div><span>Max. oben</span><b id="maxO">0,0 mm</b></div>
+      <div><span>Max. unten</span><b id="maxU">0,0 mm</b></div>
+      <button id="reset">Löschen</button>
+    </div>
+
+    <div class="tiefe">
+      <label for="tiefe"><span>Rudertiefe</span><output id="tiefeWert">25 mm</output></label>
+      <div class="regler">
+        <button id="minus" aria-label="1 mm weniger">−</button>
+        <input type="range" id="tiefe" min="5" max="100" step="1">
+        <button id="plus" aria-label="1 mm mehr">+</button>
+      </div>
+    </div>
+    <button id="dreh">Oben und unten tauschen</button>
+  </section>
+
+  <section id="servo" hidden>
+    <div id="sSchirm">
+      <div class="zeile"><span id="sArt">aus</span><span id="sAusschlag"></span></div>
+      <div id="sWert">1500 <small>µs</small></div>
+      <canvas id="sKurve" aria-hidden="true"></canvas>
+    </div>
+    <button class="haupt" id="sEin">Servo einschalten</button>
+
+    <svg id="sKnopf" viewBox="0 0 216 216" role="slider" tabindex="0" aria-label="Drehknopf Impulslänge">
+      <path id="sBahn" fill="none" stroke="#e4ddd5" stroke-width="10" stroke-linecap="round"/>
+      <path id="sBogen" fill="none" stroke="#ff7a1a" stroke-width="10" stroke-linecap="round"/>
+      <line x1="108" y1="4" x2="108" y2="18" stroke="#1d1a17" stroke-width="3"/>
+      <g id="sDreh">
+        <circle cx="108" cy="108" r="78" fill="#fbf5ef" stroke="#1d1a17" stroke-width="2.5"/>
+        <line x1="108" y1="38" x2="108" y2="62" stroke="#d9480f" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <button id="sMitte">Mitte 1500 µs</button>
+    <div class="drei vier">
+      <button id="sLinks"></button>
+      <button id="sMinus" aria-label="Einen Schritt weniger">−</button>
+      <button id="sPlus" aria-label="Einen Schritt mehr">+</button>
+      <button id="sRechts"></button>
+    </div>
+    <div class="wahl"><span>Schritt</span><div id="sSchritt"></div></div>
+
+    <div class="wahl"><span>Automatik</span><div>
+      <button id="sLinear" aria-pressed="false">Linear</button><button id="sSprung" aria-pressed="false">Sprung</button>
+    </div></div>
+    <div class="feld">
+      <label for="sDauer"><span>Zeit für hin und her</span><output id="sDauerWert"></output></label>
+      <input type="range" id="sDauer" min="10" max="100" step="5">
+    </div>
+    <div class="feld">
+      <label for="sWeg"><span>Servoweg begrenzen</span><output id="sWegWert"></output></label>
+      <input type="range" id="sWeg" min="50" max="600" step="10">
+    </div>
+    <div class="feld wahl"><span>Takt</span><div id="sTakt"></div></div>
+  </section>
+</main>
+
+<script>
+'use strict';
+const DIENST = '7e5a0001-6b1f-4c0e-9d53-2f8a41c7b390';
+const WERTE  = '7e5a0002-6b1f-4c0e-9d53-2f8a41c7b390';
+const SERVO  = '7e5a0003-6b1f-4c0e-9d53-2f8a41c7b390';
+const DT = 0.05;                       // Abstand der Pakete in Sekunden
+const GRAD = 180 / Math.PI;
+const $ = id => document.getElementById(id);
+
+// ── Speicher ──
+const laden = (k, d) => { try { const v = JSON.parse(localStorage.getItem('ruderweg.' + k)); return v ?? d; } catch { return d; } };
+const merken = (k, v) => { try { localStorage.setItem('ruderweg.' + k, JSON.stringify(v)); } catch {} };
+
+// ── Vektoren ──
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const mal = (a, s) => a.map(x => x * s);
+const plus = (a, b) => a.map((x, i) => x + b[i]);
+const minus = (a, b) => a.map((x, i) => x - b[i]);
+const laenge = a => Math.hypot(...a);
+const kreuz = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const mittel = l => mal(l.reduce(plus, [0,0,0]), 1 / l.length);
+
+// ── Zustand ──
+let tiefe = laden('tiefe', 25);
+let achse = laden('achse', null);      // Scharnierachse im Sensor, Drehsinn "nach oben"
+let nullG = laden('null', null);       // Schwerkraftrichtung in Neutralstellung
+let winkel = null, maxO = 0, maxU = 0;
+let sammeln = null;                    // laufende Mittelung fuer Nullpunkt
+let lern = null;                       // laufendes Einlernen
+let servoCh = null, sModus = 0, sUs = 1500, sWeg = laden('servowegUs', 250), sSchritt = laden('schritt', 10), sDauer = laden('dauer', 40), sHz = 50, sStart = 0, reiter = 'messen', sOffen = false, sLaeuft = false;
+let device = null, gewollt = false, letztesPaket = 0;
+
+// ── Ruderwinkel aus der Schwerkraft, nur der Anteil um das Scharnier ──
+function ruderwinkel(a) {
+  const p = minus(a, mal(achse, dot(a, achse)));
+  const p0 = minus(nullG, mal(achse, dot(nullG, achse)));
+  return { grad: -Math.atan2(dot(achse, kreuz(p0, p)), dot(p0, p)) * GRAD, anteil: laenge(p) / laenge(a) };
+}
+
+// Hauptrichtung der Drehbewegung
+function hauptachse(m, start) {
+  let v = start;
+  for (let i = 0; i < 60; i++) { const n = m.map(z => dot(z, v)); v = mal(n, 1 / (laenge(n) || 1)); }
+  const spur = m[0][0] + m[1][1] + m[2][2];
+  return { v, rein: dot(v, m.map(z => dot(z, v))) / (spur || 1) };
+}
+
+// ── Messpaket ──
+function paket(dv) {
+  letztesPaket = Date.now();
+  if (dv.byteLength < 15) return;
+  if (dv.getUint8(14) === 1) return hinweis('Der Lagesensor antwortet nicht. Ist es wirklich die Sense-Version des XIAO MG24?');
+  const a = [0,2,4].map(o => dv.getInt16(o, true) * 0.000061);
+  const w = [6,8,10].map(o => dv.getInt16(o, true) * 0.00875);
+  const akku = dv.getUint16(12, true) / 1000;
+  $('info').textContent = 'Verbunden' + (akku > 3 && akku < 4.6 ? ` · Akku ${zahl(akku)} V` : '');
+
+  if (sammeln) return sammelSchritt(a, w);
+  if (lern && lern.phase === 'bewegen') return lernSchritt(w);
+  if (lern) return;
+  if (!achse || !nullG) return hinweis(reiter === 'servo' ? '' : 'Zum Messen zuerst auf „Ruder einlernen“ tippen.');
+
+  const r = ruderwinkel(a);
+  if (r.anteil < 0.35) { hinweis('Das Scharnier steht fast senkrecht, so ist keine Messung möglich. Leg das Modell auf die Seite.'); return; }
+  hinweis('');
+  const d = r.grad - (winkel ?? r.grad);
+  winkel = winkel === null ? r.grad : winkel + d * (Math.abs(d) > 0.6 ? 0.6 : 0.2);
+  zeigen();
+}
+
+function sammelSchritt(a, w) {
+  const s = sammeln;
+  s.a.push(a); s.w.push(w);
+  const m = mittel(s.w);
+  if (s.w.some(x => laenge(minus(x, m)) > 2.5)) { s.a = []; s.w = []; s.neustart++; }   // bewegt -> von vorn
+  if (s.neustart > 3) hinweis('Ruder bitte ruhig halten.');
+  if (s.balken) $('lBalken').style.width = (s.a.length / s.n * 100) + '%';
+  if (s.a.length >= s.n) { sammeln = null; hinweis(''); s.fertig(mittel(s.a), m); }
+}
+
+// ── Einlernen ──
+function lernStart() {
+  lern = { phase: 'neutral' };
+  lernTexte('1. Ruder auf neutral', 'Board flach auf das Ruder kleben oder klemmen und das Ruder neutral stellen. Dann auf „Weiter“ tippen und nicht berühren.', 'Weiter', false);
+  ansicht();
+}
+function lernTexte(t, p, knopf, zu) {
+  $('lTitel').textContent = t; $('lText').textContent = p; $('lWeiter').textContent = knopf;
+  $('lWeiter').disabled = zu; $('lBalken').style.width = '0';
+}
+function lernWeiter() {
+  if (lern.phase === 'neutral') {
+    lern.phase = 'messen';
+    lernTexte('1. Ruder auf neutral', 'Ruhig halten …', 'Weiter', true);
+    sammeln = { a: [], w: [], n: 20, neustart: 0, balken: true, fertig: (g, drift) => {
+      Object.assign(lern, { phase: 'bewegen', g, drift, m: [[0,0,0],[0,0,0],[0,0,0]], summe: [0,0,0], erst: null, weg: 0 });
+      lernTexte('2. Ruder bewegen', 'Zuerst nach oben, dann nach unten, ein paar Mal hin und her. Das Modell selbst dabei nicht bewegen.', 'Fertig', true);
+    } };
+  } else if (lern.phase === 'bewegen' && lern.ok) {
+    achse = lern.ok; nullG = lern.g;
+    merken('achse', achse); merken('null', nullG);
+    lern = null; spitzenLoeschen(); winkel = null; hinweis(''); ansicht();
+  }
+}
+function lernSchritt(roh) {
+  const w = minus(roh, lern.drift), v = laenge(w);
+  if (v < 3) return;
+  lern.weg += v * DT;
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) lern.m[i][j] += w[i] * w[j] * DT;
+  if (!lern.erst) { lern.summe = plus(lern.summe, mal(w, DT)); if (laenge(lern.summe) > 3) lern.erst = lern.summe; }
+  $('lBalken').style.width = Math.min(100, lern.weg / 40 * 100) + '%';
+  if (lern.weg < 40 || !lern.erst) return;
+  const h = hauptachse(lern.m, mal(lern.erst, 1 / laenge(lern.erst)));
+  if (h.rein > 0.9) { lern.ok = mal(h.v, dot(h.v, lern.erst) < 0 ? -1 : 1); $('lWeiter').disabled = false; hinweis(''); }
+  else { lern.ok = null; $('lWeiter').disabled = true; hinweis('Die Bewegung ist noch nicht eindeutig. Nur das Ruder bewegen, nicht das Modell.'); }
+}
+
+// ── Anzeige ──
+const zahl = (x, n = 1) => x.toFixed(n).replace('.', ',');
+const inMm = g => tiefe * Math.sin(g / GRAD);
+function zeigen() {
+  const g = winkel ?? 0, mm = inMm(g);
+  if (winkel !== null) { maxO = Math.max(maxO, g); maxU = Math.min(maxU, g); }
+  const null0 = Math.abs(mm) < 0.05;
+  $('mmWert').textContent = zahl(Math.abs(mm));
+  $('richtung').textContent = null0 ? 'neutral' : `${mm > 0 ? 'nach oben' : 'nach unten'} · ${zahl(Math.abs(g))}°`;
+  $('ruder').setAttribute('transform', `rotate(${-Math.max(-80, Math.min(80, g))} 238 76.5)`);
+  $('maxO').textContent = zahl(Math.abs(inMm(maxO))) + ' mm';
+  $('maxU').textContent = zahl(Math.abs(inMm(maxU))) + ' mm';
+  $('tiefeWert').textContent = tiefe + ' mm';
+  $('tiefe').value = tiefe;
+}
+function hinweis(t) { const h = $('hinweis'); if (h.textContent !== t) h.textContent = t; h.hidden = !t; }
+function ansicht() {
+  const da = !!(device && device.gatt.connected);
+  $('start').hidden = da;
+  const sv = reiter === 'servo';
+  $('reiter').hidden = !da;
+  $('rMessen').setAttribute('aria-pressed', !sv); $('rServo').setAttribute('aria-pressed', sv);
+  $('lernen').hidden = !da || sv || !lern;
+  $('messen').hidden = !da || sv || !!lern;
+  $('servo').hidden = !da || !sv;
+  if (!da || achse) $('null').disabled = false; else $('null').disabled = true;
+  zeigen();
+}
+function spitzenLoeschen() { maxO = maxU = 0; }
+function setzeTiefe(t) { tiefe = Math.max(5, Math.min(100, Math.round(t))); merken('tiefe', tiefe); zeigen(); }
+
+// ── Servotester ──
+const KNOPF_MAX = 135;                                 // Drehbereich des Knopfs in Grad
+function bogen(von, bis) {
+  const p = g => [108 + 96 * Math.sin(g / GRAD), 108 - 96 * Math.cos(g / GRAD)].map(x => x.toFixed(1)).join(' ');
+  if (von > bis) [von, bis] = [bis, von];
+  return `M${p(von)} A96 96 0 ${bis - von > 180 ? 1 : 0} 1 ${p(bis)}`;
+}
+// Sollwert jetzt, gleiche Rechnung wie im Board
+function servoJetzt() {
+  if (sModus < 2) return sUs;
+  const ph = ((Date.now() - sStart) / (sDauer * 100)) % 1;
+  const f = sModus === 3 ? (ph < .5 ? 1 : -1) : ph < .25 ? 4 * ph : ph < .75 ? 2 - 4 * ph : 4 * ph - 4;
+  return Math.round(1500 + sWeg * f);
+}
+function servoLive() {
+  const us = servoJetzt(), g = (us - 1500) / sWeg * KNOPF_MAX;
+  $('sWert').firstChild.textContent = us + ' ';
+  $('sDreh').setAttribute('transform', `rotate(${g.toFixed(1)} 108 108)`);
+  $('sBogen').setAttribute('d', bogen(0, g || 0.01));
+  $('sKnopf').setAttribute('aria-valuenow', us);
+  const n = Math.floor((Date.now() - sStart) / (sDauer * 100));
+  $('sArt').textContent = ['aus', 'Hand', `Linear · ${n}×`, `Sprung · ${n}×`][sModus];
+  $('sAusschlag').textContent = winkel === null ? '' : `Ruder ${zahl(Math.abs(inMm(winkel)))} mm ${Math.abs(inMm(winkel)) < .05 ? '' : winkel > 0 ? 'oben' : 'unten'}`;
+}
+function servoZeigen() {
+  $('sBahn').setAttribute('d', bogen(-KNOPF_MAX, KNOPF_MAX));
+  $('sKnopf').setAttribute('aria-valuemin', 1500 - sWeg); $('sKnopf').setAttribute('aria-valuemax', 1500 + sWeg);
+  $('sKnopf').setAttribute('aria-disabled', !sModus);
+  $('sWeg').value = sWeg; $('sWegWert').textContent = `± ${sWeg} µs`;
+  $('sDauer').value = sDauer; $('sDauerWert').textContent = zahl(sDauer / 10) + ' s';
+  $('sLinks').textContent = 1500 - sWeg; $('sRechts').textContent = 1500 + sWeg;
+  $('sEin').textContent = sModus ? 'Servo ausschalten' : 'Servo einschalten';
+  $('sLinear').setAttribute('aria-pressed', sModus === 2); $('sSprung').setAttribute('aria-pressed', sModus === 3);
+  for (const b of $('sSchritt').children) b.setAttribute('aria-pressed', +b.value === sSchritt);
+  for (const b of $('sTakt').children) b.setAttribute('aria-pressed', +b.value === sHz);
+  for (const id of ['sMinus','sPlus','sLinks','sMitte','sRechts','sLinear','sSprung']) $(id).disabled = !sModus;
+  servoLive();
+}
+function servo(modus, us = sUs) {
+  if (modus >= 2 && modus !== sModus) sStart = Date.now();
+  sModus = modus;
+  sUs = Math.max(1500 - sWeg, Math.min(1500 + sWeg, Math.round(us)));
+  servoZeigen(); servoSenden();
+}
+// Verlauf des Sollwerts, letzte 6 Sekunden
+const verlauf = [];
+function kurve() {
+  if ($('servo').hidden) return;
+  servoLive();
+  verlauf.push(sModus ? servoJetzt() : null); if (verlauf.length > 120) verlauf.shift();
+  const c = $('sKurve'), k = devicePixelRatio || 1, b = c.clientWidth, h = c.clientHeight;
+  if (c.width !== b * k) { c.width = b * k; c.height = h * k; }
+  const x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, b, h);
+  x.strokeStyle = '#5a534c'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, h / 2); x.lineTo(b, h / 2); x.stroke();
+  x.strokeStyle = '#ff7a1a'; x.lineWidth = 2.5; x.beginPath();
+  let neu = true;
+  verlauf.forEach((v, i) => { if (v === null) { neu = true; return; }
+    const px = (120 - verlauf.length + i) / 119 * b, py = h / 2 - (v - 1500) / sWeg * (h / 2 - 4);
+    neu ? x.moveTo(px, py) : x.lineTo(px, py); neu = false; });
+  x.stroke();
+}
+setInterval(kurve, 50);
+// Immer nur ein Schreibvorgang gleichzeitig, danach der neueste Stand
+async function servoSenden() {
+  sOffen = true;
+  if (sLaeuft) return;
+  sLaeuft = true;
+  while (sOffen && servoCh) {
+    sOffen = false;
+    const d = new DataView(new ArrayBuffer(8));
+    d.setUint8(0, sModus); d.setUint16(1, sUs, true); d.setUint16(3, sWeg, true); d.setUint8(5, sDauer); d.setUint16(6, sHz, true);
+    try { await (servoCh.writeValueWithResponse ? servoCh.writeValueWithResponse(d.buffer) : servoCh.writeValue(d.buffer)); }
+    catch (e) { if (servoCh) hinweis('Der Servobefehl ist nicht angekommen. Bitte noch einmal tippen.'); break; }
+  }
+  sLaeuft = false;
+}
+
+// ── Bluetooth ──
+async function verbinden() {
+  if (!navigator.bluetooth) return hinweis('Dieser Browser kann kein Bluetooth. Öffne die Seite am iPhone in der App „Bluefy“.');
+  $('verbinden').disabled = true;
+  try {
+    const neu = await navigator.bluetooth.requestDevice({ filters: [{ services: [DIENST] }, { name: 'Ruderweg' }], optionalServices: [DIENST] });
+    if (neu !== device) { device = neu; device.addEventListener('gattserverdisconnected', getrennt); }
+    gewollt = true;
+    await anmelden();
+    hinweis('');
+  } catch (e) {
+    gewollt = false;
+    if (e && e.name !== 'NotFoundError') hinweis('Verbindung hat nicht geklappt. Board kurz aus- und einschalten, dann noch einmal versuchen. (' + (e.message || e) + ')');
+    try { if (device && device.gatt.connected) device.gatt.disconnect(); } catch {}
+    $('info').textContent = 'Nicht verbunden';
+  }
+  $('verbinden').disabled = false;
+  ansicht();
+}
+async function anmelden() {
+  $('info').textContent = 'Verbinde …';
+  const server = await device.gatt.connect();
+  const dienst = await server.getPrimaryService(DIENST);
+  const ch = await dienst.getCharacteristic(WERTE);
+  servoCh = await dienst.getCharacteristic(SERVO);
+  sModus = 0; sUs = 1500; sHz = 50; servoZeigen();
+  ch.oncharacteristicvaluechanged = e => paket(e.target.value);
+  await ch.startNotifications();
+  $('info').textContent = 'Verbunden';
+  winkel = null;
+  if (!achse || !nullG) lernStart(); else ansicht();
+  try { navigator.bluefy && navigator.bluefy.setScreenDimEnabled(true); } catch {}
+}
+async function getrennt() {
+  sammeln = null; lern = null; winkel = null; $('null').disabled = false;
+  servoCh = null; sModus = 0; servoZeigen();
+  $('info').textContent = 'Nicht verbunden';
+  ansicht();
+  for (let i = 0; gewollt && i < 3; i++) {
+    await new Promise(r => setTimeout(r, 1000));
+    if (device.gatt.connected) return;
+    try { await anmelden(); return; } catch {}
+  }
+  $('info').textContent = 'Nicht verbunden';
+  ansicht();
+}
+
+// ── Bedienung ──
+$('verbinden').onclick = verbinden;
+$('null').onclick = () => {
+  $('null').disabled = true;
+  sammeln = { a: [], w: [], n: 10, neustart: 0, fertig: g => {
+    nullG = g; merken('null', g); winkel = null; spitzenLoeschen(); $('null').disabled = false;
+  } };
+};
+$('neu').onclick = () => { sammeln = null; $('null').disabled = false; lernStart(); };
+$('lWeiter').onclick = lernWeiter;
+$('lAbbruch').onclick = () => {
+  sammeln = null; lern = null; hinweis('');
+  ansicht();
+};
+$('reset').onclick = () => { spitzenLoeschen(); zeigen(); };
+$('tiefe').oninput = e => setzeTiefe(+e.target.value);
+$('minus').onclick = () => setzeTiefe(tiefe - 1);
+$('plus').onclick = () => setzeTiefe(tiefe + 1);
+$('rMessen').onclick = () => { reiter = 'messen'; ansicht(); };
+$('rServo').onclick = () => { reiter = 'servo'; ansicht(); };
+for (const [id, werte, text, tun] of [
+  ['sSchritt', [1, 5, 10, 50], v => v, v => { sSchritt = v; merken('schritt', v); }],
+  ['sTakt', [50, 100, 200, 333], v => v, v => { sHz = v; if (sModus) servoSenden(); }]])
+  for (const v of werte) {
+    const b = document.createElement('button'); b.value = v; b.textContent = text(v);
+    b.onclick = () => { tun(v); servoZeigen(); }; $(id).append(b);
+  }
+$('sEin').onclick = () => servo(sModus ? 0 : 1, 1500);
+$('sMinus').onclick = () => servo(1, sUs - sSchritt);
+$('sPlus').onclick = () => servo(1, sUs + sSchritt);
+$('sLinks').onclick = () => servo(1, 1500 - sWeg);
+$('sMitte').onclick = () => servo(1, 1500);
+$('sRechts').onclick = () => servo(1, 1500 + sWeg);
+$('sLinear').onclick = () => sModus === 2 ? servo(1, 1500) : servo(2, 1500);
+$('sSprung').onclick = () => sModus === 3 ? servo(1, 1500) : servo(3, 1500);
+$('sWeg').oninput = e => { sWeg = +e.target.value; merken('servowegUs', sWeg); if (sModus) servo(sModus); else servoZeigen(); };
+$('sDauer').oninput = e => { sDauer = +e.target.value; merken('dauer', sDauer); sStart = Date.now(); if (sModus) servo(sModus); else servoZeigen(); };
+
+// Drehknopf: drehen wie am Gerät, springt nicht beim Antippen
+let griff = null;
+const richtung = e => { const r = $('sKnopf').getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * GRAD; };
+$('sKnopf').onpointerdown = e => {
+  if (!sModus) return;
+  $('sKnopf').setPointerCapture(e.pointerId);
+  griff = { w: richtung(e), us: servoJetzt() };
+};
+$('sKnopf').onpointermove = e => {
+  if (!griff) return;
+  const w = richtung(e); let d = w - griff.w;
+  if (d > 180) d -= 360; if (d < -180) d += 360;
+  griff.w = w; griff.us = Math.max(1500 - sWeg, Math.min(1500 + sWeg, griff.us + d / KNOPF_MAX * sWeg));
+  const neu = 1500 + Math.round((griff.us - 1500) / sSchritt) * sSchritt;
+  if (neu !== sUs || sModus !== 1) servo(1, neu);
+};
+$('sKnopf').onpointerup = $('sKnopf').onpointercancel = () => { griff = null; };
+$('sKnopf').onkeydown = e => {
+  const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+  if (d && sModus) { e.preventDefault(); servo(1, sUs + d * sSchritt); }
+};
+$('dreh').onclick = () => { if (!achse) return; achse = mal(achse, -1); merken('achse', achse); winkel = null; [maxO, maxU] = [-maxU, -maxO]; zeigen(); };
+
+setInterval(() => {
+  if (device && device.gatt.connected && letztesPaket && Date.now() - letztesPaket > 3000) hinweis('Es kommen keine Messwerte mehr. Board kurz aus- und einschalten.');
+}, 1500);
+
+if (!navigator.bluetooth) hinweis('Dieser Browser kann kein Bluetooth. Öffne die Seite am iPhone in der App „Bluefy“.');
+servoZeigen();
+ansicht();
+</script>
+</body>
+</html>
