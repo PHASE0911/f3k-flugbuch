@@ -164,12 +164,11 @@ nav svg{width:24px;height:24px}
 
   <section id="servo" hidden>
     <div id="sSchirm">
-      <div class="zeile"><span id="sArt">aus</span><span id="sAusschlag"></span></div>
+      <div class="zeile"><span id="sArt">aus</span><span id="sTaktWert"></span></div>
       <div id="sWert">1500 <small>µs</small></div>
       <canvas id="sKurve" aria-hidden="true"></canvas>
     </div>
     <button class="haupt" id="sEin">Servo einschalten</button>
-    <button class="eintragen" id="ein2" style="margin:10px 0 0" disabled>Eintragen</button>
 
     <svg id="sKnopf" viewBox="0 0 216 216" role="slider" tabindex="0" aria-label="Drehknopf Impulslänge">
       <path id="sBahn" fill="none" stroke="#3a3d3a" stroke-width="10" stroke-linecap="round"/>
@@ -368,7 +367,7 @@ function zeigen() {
   }
   v.textContent = text; v.className = gut ? 'gut' : '';
   const ok = gueltig && Math.abs(mm) >= 0.2;
-  for (const id of ['ein1', 'ein2']) { $(id).disabled = !ok; $(id).textContent = ok ? `${zahl(Math.abs(mm))} mm ${auf ? so : su} eintragen` : 'Eintragen'; }
+  { $('ein1').disabled = !ok; $('ein1').textContent = ok ? `${zahl(Math.abs(mm))} mm ${auf ? so : su} eintragen` : 'Eintragen'; }
   const gross = x => x[0].toUpperCase() + x.slice(1);
   $('lO').textContent = gross(so); $('lU').textContent = gross(su);
   $('maxO').textContent = mmText(mmVon(ruder, 'o')); $('maxU').textContent = mmText(mmVon(ruder, 'u'));
@@ -464,7 +463,7 @@ function servoLive() {
   $('sKnopf').setAttribute('aria-valuenow', us);
   const n = Math.floor((Date.now() - sStart) / (sDauer * 100));
   $('sArt').textContent = ['aus', 'Hand', `Linear · ${n}×`, `Sprung · ${n}×`][sModus];
-  $('sAusschlag').textContent = winkel === null || brauchtNull ? '' : `${zahl(Math.abs(inMm(winkel)))} mm ${Math.abs(inMm(winkel)) < .05 ? '' : seiten(ruder)[winkel > 0 ? 0 : 1]}`;
+  $('sTaktWert').textContent = sModus ? sHz + ' Hz' : '';
 }
 function servoZeigen() {
   $('sBahn').setAttribute('d', bogen(-KNOPF_MAX, KNOPF_MAX));
@@ -589,7 +588,7 @@ $('lAbbruch').onclick = () => {
   ansicht();
 };
 $('reset').onclick = () => { const e = modell().r[ruder]; if (e) { delete e.o; delete e.u; sichern(); } zeigen(); };
-$('ein1').onclick = $('ein2').onclick = eintragen;
+$('ein1').onclick = eintragen;
 for (const k in RUDER) { const b = document.createElement('button'); b.value = k; b.textContent = RUDER[k][0]; b.onclick = () => ruderWaehlen(k); $('wahl').append(b); }
 $('rWerte').onclick = () => { reiter = 'werte'; hinweis(''); ansicht(); };
 $('modell').onchange = e => {
