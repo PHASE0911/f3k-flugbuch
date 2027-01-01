@@ -36,6 +36,21 @@
   .regler button { padding:0; font-size:24px; }
   input[type=range] { width:100%; accent-color:var(--o); height:44px; margin:0; }
   #dreh { margin-top:16px; width:100%; }
+  #wahl { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
+  #wahl button { min-height:46px; padding:0 8px; font-size:15px; }
+  #vergleich { text-align:center; margin-top:8px; font-weight:600; min-height:22px; font-variant-numeric:tabular-nums; }
+  #vergleich.gut { color:#24713a; }
+  #anzeige.blass #mm, #anzeige.blass #bild { opacity:.25; }
+  .eintragen { width:100%; margin-bottom:10px; }
+  .karte { border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
+  .karte h2 { font-size:17px; margin:0 0 6px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th { font-size:13px; font-weight:400; color:var(--mut); text-align:right; padding:2px 0; }
+  td { text-align:right; padding:5px 0; font-weight:650; font-size:18px; }
+  th:first-child, td:first-child { text-align:left; font-weight:400; font-size:15px; }
+  td.gut { color:#24713a; } td.ab { color:var(--o); }
+  select, input[type=text] { font:inherit; width:100%; min-height:48px; border:1.5px solid var(--line); border-radius:12px; padding:0 12px; background:#fff; color:var(--ink); }
+  #werte label { display:block; font-size:14px; color:var(--mut); margin-bottom:10px; }
   #start p, #lernen p { margin:0 0 14px; }
   #start, #lernen { margin-top:12px; }
   #lernen { background:var(--soft); border-radius:18px; padding:18px 16px; }
@@ -43,8 +58,8 @@
   .balken { height:10px; border-radius:5px; background:var(--line); overflow:hidden; margin:0 0 16px; }
   .balken i { display:block; height:100%; width:0; background:var(--o2); }
   #start button { width:100%; }
-  nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--soft); border-radius:14px; padding:4px; margin:8px 0 12px; }
-  nav button { border:0; background:none; min-height:44px; }
+  nav { display:grid; grid-template-columns:1fr .8fr 1.1fr; gap:4px; background:var(--soft); border-radius:14px; padding:4px; margin:8px 0 12px; }
+  nav button { padding:0 4px; border:0; background:none; min-height:44px; }
   #sSchirm { background:var(--ink); color:#fff; border-radius:18px; padding:14px 16px 10px; }
   #sSchirm canvas { display:block; width:100%; height:64px; margin-top:8px; }
   .zeile { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:15px; color:#d3cbc2; font-variant-numeric:tabular-nums; }
@@ -77,8 +92,9 @@
     <button class="haupt" id="verbinden">Verbinden</button>
   </section>
 
-  <nav id="reiter" hidden>
-    <button id="rMessen" aria-pressed="true">Ruderweg</button>
+  <nav id="reiter">
+    <button id="rMessen" aria-pressed="true">Messen</button>
+    <button id="rWerte" aria-pressed="false">Werte</button>
     <button id="rServo" aria-pressed="false">Servotester</button>
   </nav>
 
@@ -93,6 +109,7 @@
   </section>
 
   <section id="messen" hidden>
+    <div id="wahl" role="group" aria-label="Ruder auswählen"></div>
     <div id="anzeige">
       <svg id="bild" viewBox="0 0 360 150" aria-hidden="true">
         <path d="M16 78 C16 52 70 44 120 47 C170 50 205 58 232 65 L232 88 C200 90 90 96 50 94 C26 92 16 88 16 78Z" fill="#fff" stroke="#1d1a17" stroke-width="2.5"/>
@@ -102,16 +119,18 @@
       </svg>
       <div id="mm"><span id="mmWert">0,0</span> <small>mm</small></div>
       <div id="richtung">neutral</div>
+      <div id="vergleich"></div>
     </div>
 
+    <button class="haupt eintragen" id="ein1" disabled>Eintragen</button>
     <div class="zwei">
-      <button class="haupt" id="null">Null setzen</button>
+      <button id="null">Null setzen</button>
       <button id="neu">Ruder einlernen</button>
     </div>
 
     <div class="spitzen">
-      <div><span>Max. oben</span><b id="maxO">0,0 mm</b></div>
-      <div><span>Max. unten</span><b id="maxU">0,0 mm</b></div>
+      <div><span id="lO">Oben</span><b id="maxO">–</b></div>
+      <div><span id="lU">Unten</span><b id="maxU">–</b></div>
       <button id="reset">Löschen</button>
     </div>
 
@@ -123,7 +142,17 @@
         <button id="plus" aria-label="1 mm mehr">+</button>
       </div>
     </div>
-    <button id="dreh">Oben und unten tauschen</button>
+    <button id="dreh">Richtung umdrehen</button>
+  </section>
+
+  <section id="werte" hidden>
+    <label>Modell<select id="modell"></select></label>
+    <label>Name<input type="text" id="mName" maxlength="30" autocomplete="off"></label>
+    <div id="karten"></div>
+    <div class="zwei">
+      <button id="teilen">Werte teilen</button>
+      <button id="mWeg">Modell löschen</button>
+    </div>
   </section>
 
   <section id="servo" hidden>
@@ -133,6 +162,7 @@
       <canvas id="sKurve" aria-hidden="true"></canvas>
     </div>
     <button class="haupt" id="sEin">Servo einschalten</button>
+    <button class="eintragen" id="ein2" style="margin:10px 0 0" disabled>Eintragen</button>
 
     <svg id="sKnopf" viewBox="0 0 216 216" role="slider" tabindex="0" aria-label="Drehknopf Impulslänge">
       <path id="sBahn" fill="none" stroke="#e4ddd5" stroke-width="10" stroke-linecap="round"/>
@@ -191,10 +221,23 @@ const kreuz = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1
 const mittel = l => mal(l.reduce(plus, [0,0,0]), 1 / l.length);
 
 // ── Zustand ──
-let tiefe = laden('tiefe', 25);
+const RUDER = {
+  ql: ['Querruder links', 'qr'], qr: ['Querruder rechts', 'ql'],
+  wl: ['Wölbklappe links', 'wr'], wr: ['Wölbklappe rechts', 'wl'],
+  h: ['Höhenruder'], s: ['Seitenruder'] };
+let daten = laden('modelle', null);    // je Modell und Ruder: t Rudertiefe, o/u Winkel in Grad
+if (!daten || !Array.isArray(daten.m) || !daten.m.length) daten = { i: 0, m: [{ n: 'Modell 1', r: {} }] };
+if (!daten.m[daten.i]) daten.i = 0;
+let ruder = laden('ruder', 'ql'); if (!RUDER[ruder]) ruder = 'ql';
+let brauchtNull = true;                // nach dem Umsetzen zaehlt die alte Null nicht mehr
+const modell = () => daten.m[daten.i];
+const eintrag = k => modell().r[k] || {};
+const sichern = () => merken('modelle', daten);
+const seiten = k => k === 's' ? ['links', 'rechts'] : ['oben', 'unten'];
+let tiefe = 25;
 let achse = laden('achse', null);      // Scharnierachse im Sensor, Drehsinn "nach oben"
 let nullG = laden('null', null);       // Schwerkraftrichtung in Neutralstellung
-let winkel = null, maxO = 0, maxU = 0;
+let winkel = null;
 let sammeln = null;                    // laufende Mittelung fuer Nullpunkt
 let lern = null;                       // laufendes Einlernen
 let servoCh = null, sModus = 0, sUs = 1500, sWeg = laden('servowegUs', 250), sSchritt = laden('schritt', 10), sDauer = laden('dauer', 40), sHz = 50, sStart = 0, reiter = 'messen', sOffen = false, sLaeuft = false;
@@ -229,7 +272,7 @@ function paket(dv) {
   if (sammeln) return sammelSchritt(a, w);
   if (lern && lern.phase === 'bewegen') return lernSchritt(w);
   if (lern) return;
-  if (!achse || !nullG) return hinweis(reiter === 'servo' ? '' : 'Zum Messen zuerst auf „Ruder einlernen“ tippen.');
+  if (!achse || !nullG) return hinweis(reiter !== 'messen' ? '' : 'Zum Messen zuerst auf „Ruder einlernen“ tippen.');
 
   const r = ruderwinkel(a);
   if (r.anteil < 0.35) { hinweis('Das Scharnier steht fast senkrecht, so ist keine Messung möglich. Leg das Modell auf die Seite.'); return; }
@@ -265,12 +308,12 @@ function lernWeiter() {
     lernTexte('1. Ruder auf neutral', 'Ruhig halten …', 'Weiter', true);
     sammeln = { a: [], w: [], n: 20, neustart: 0, balken: true, fertig: (g, drift) => {
       Object.assign(lern, { phase: 'bewegen', g, drift, m: [[0,0,0],[0,0,0],[0,0,0]], summe: [0,0,0], erst: null, weg: 0 });
-      lernTexte('2. Ruder bewegen', 'Zuerst nach oben, dann nach unten, ein paar Mal hin und her. Das Modell selbst dabei nicht bewegen.', 'Fertig', true);
+      lernTexte('2. Ruder bewegen', `Zuerst nach ${seiten(ruder)[0]}, dann nach ${seiten(ruder)[1]}, ein paar Mal hin und her. Das Modell selbst dabei nicht bewegen.`, 'Fertig', true);
     } };
   } else if (lern.phase === 'bewegen' && lern.ok) {
     achse = lern.ok; nullG = lern.g;
     merken('achse', achse); merken('null', nullG);
-    lern = null; spitzenLoeschen(); winkel = null; hinweis(''); ansicht();
+    lern = null; brauchtNull = false; winkel = null; hinweis(''); ansicht();
   }
 }
 function lernSchritt(roh) {
@@ -289,33 +332,94 @@ function lernSchritt(roh) {
 // ── Anzeige ──
 const zahl = (x, n = 1) => x.toFixed(n).replace('.', ',');
 const inMm = g => tiefe * Math.sin(g / GRAD);
+const mmVon = (k, feld) => { const e = eintrag(k); return e[feld] == null ? null : Math.abs(e.t * Math.sin(e[feld] / GRAD)); };
+const mmText = v => v === null ? '–' : zahl(v) + ' mm';
 function zeigen() {
-  const g = winkel ?? 0, mm = inMm(g);
-  if (winkel !== null) { maxO = Math.max(maxO, g); maxU = Math.min(maxU, g); }
-  const null0 = Math.abs(mm) < 0.05;
-  $('mmWert').textContent = zahl(Math.abs(mm));
-  $('richtung').textContent = null0 ? 'neutral' : `${mm > 0 ? 'nach oben' : 'nach unten'} · ${zahl(Math.abs(g))}°`;
-  $('ruder').setAttribute('transform', `rotate(${-Math.max(-80, Math.min(80, g))} 238 76.5)`);
-  $('maxO').textContent = zahl(Math.abs(inMm(maxO))) + ' mm';
-  $('maxU').textContent = zahl(Math.abs(inMm(maxU))) + ' mm';
-  $('tiefeWert').textContent = tiefe + ' mm';
-  $('tiefe').value = tiefe;
+  const g = winkel ?? 0, mm = inMm(g), auf = mm > 0, [so, su] = seiten(ruder);
+  const null0 = Math.abs(mm) < 0.05, gueltig = winkel !== null && !brauchtNull && !!achse;
+  $('mmWert').textContent = gueltig ? zahl(Math.abs(mm)) : '–';
+  $('anzeige').className = gueltig ? '' : 'blass';
+  $('richtung').textContent = !achse ? 'erst einlernen' : brauchtNull ? 'Board aufsetzen, Ruder neutral, dann „Null setzen“'
+    : null0 ? 'neutral' : `nach ${auf ? so : su} · ${zahl(Math.abs(g))}°`;
+  $('ruder').setAttribute('transform', `rotate(${-Math.max(-80, Math.min(80, gueltig ? g : 0))} 238 76.5)`);
+  // Gegenseite zum Vergleich
+  const v = $('vergleich'), paar = RUDER[ruder][1]; let text = '', gut = false;
+  if (gueltig && paar && Math.abs(mm) >= 0.5) {
+    const p = mmVon(paar, auf ? 'o' : 'u');
+    if (p !== null) { const d = Math.abs(mm) - p; gut = Math.abs(d) < 0.15;
+      text = `${paar.endsWith('l') ? 'Links' : 'Rechts'} ${zahl(p)} mm · ${gut ? 'passt' : zahl(Math.abs(d)) + ' mm ' + (d > 0 ? 'zu viel' : 'zu wenig')}`; }
+  }
+  v.textContent = text; v.className = gut ? 'gut' : '';
+  const ok = gueltig && Math.abs(mm) >= 0.2;
+  for (const id of ['ein1', 'ein2']) { $(id).disabled = !ok; $(id).textContent = ok ? `${zahl(Math.abs(mm))} mm ${auf ? so : su} eintragen` : 'Eintragen'; }
+  const gross = x => x[0].toUpperCase() + x.slice(1);
+  $('lO').textContent = gross(so); $('lU').textContent = gross(su);
+  $('maxO').textContent = mmText(mmVon(ruder, 'o')); $('maxU').textContent = mmText(mmVon(ruder, 'u'));
+  $('tiefeWert').textContent = tiefe + ' mm'; $('tiefe').value = tiefe;
+  for (const b of $('wahl').children) b.setAttribute('aria-pressed', b.value === ruder);
+}
+function eintragen() {
+  if (winkel === null || brauchtNull) return;
+  const e = modell().r[ruder] = { ...eintrag(ruder), t: tiefe };
+  e[winkel > 0 ? 'o' : 'u'] = Math.round(winkel * 100) / 100;
+  sichern(); zeigen();
+}
+function ruderTiefe() {                // eigene Tiefe, sonst die der Gegenseite, sonst die letzte
+  tiefe = eintrag(ruder).t ?? eintrag(RUDER[ruder][1]).t ?? laden('tiefe', 25);
+}
+function ruderWaehlen(k) {
+  if (k === ruder) return;
+  ruder = k; merken('ruder', k); ruderTiefe();
+  sammeln = null; $('null').disabled = !achse; brauchtNull = true; winkel = null; hinweis(''); zeigen();
+}
+// ── Werteliste ──
+function werteZeigen() {
+  if (daten.i !== werteZeigen.i || daten.m.length !== werteZeigen.n) $('mName').blur();
+  werteZeigen.i = daten.i; werteZeigen.n = daten.m.length;
+  const sel = $('modell'); sel.textContent = '';
+  daten.m.forEach((m, i) => sel.add(new Option(m.n || 'Ohne Namen', i)));
+  sel.add(new Option('+ Neues Modell', 'neu')); sel.value = daten.i;
+  if (document.activeElement !== $('mName')) $('mName').value = modell().n;
+  $('mWeg').textContent = 'Modell löschen'; delete $('mWeg').dataset.sicher;
+  const el = (t, txt, c) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; if (c) e.className = c; return e; };
+  const k = $('karten'); k.textContent = '';
+  for (const [titel, l, re] of [['Querruder', 'ql', 'qr'], ['Wölbklappen', 'wl', 'wr'], ['Höhenruder', 'h'], ['Seitenruder', 's']]) {
+    const karte = el('div', null, 'karte'), tab = el('table'), kopf = el('tr'); karte.append(el('h2', titel), tab);
+    for (const t of re ? ['', 'Links', 'Rechts', 'Unterschied'] : ['', 'Ausschlag']) kopf.append(el('th', t));
+    tab.append(kopf);
+    ['o', 'u'].forEach((f, i) => {
+      const z = el('tr'), a = mmVon(l, f); z.append(el('td', 'nach ' + seiten(l)[i]), el('td', mmText(a)));
+      if (re) { const b = mmVon(re, f), d = a !== null && b !== null ? Math.abs(a - b) : null;
+        z.append(el('td', mmText(b)), el('td', d === null ? '–' : zahl(d) + ' mm', d === null ? '' : d < 0.15 ? 'gut' : 'ab')); }
+      tab.append(z);
+    });
+    const tz = el('tr'); tz.append(el('td', 'Rudertiefe'));
+    for (const x of re ? [l, re] : [l]) tz.append(el('td', eintrag(x).t ? eintrag(x).t + ' mm' : '–'));
+    if (re) tz.append(el('td')); tab.append(tz);
+    k.append(karte);
+  }
+}
+function werteText() {
+  const z = ['Ruderausschläge ' + modell().n];
+  for (const k in RUDER) { const o = mmVon(k, 'o'), u = mmVon(k, 'u'); if (o === null && u === null) continue;
+    z.push(`${RUDER[k][0]}: ${seiten(k)[0]} ${mmText(o)}, ${seiten(k)[1]} ${mmText(u)} (Tiefe ${eintrag(k).t} mm)`); }
+  return z.length > 1 ? z.join('\n') : '';
 }
 function hinweis(t) { const h = $('hinweis'); if (h.textContent !== t) h.textContent = t; h.hidden = !t; }
 function ansicht() {
   const da = !!(device && device.gatt.connected);
-  $('start').hidden = da;
-  const sv = reiter === 'servo';
-  $('reiter').hidden = !da;
-  $('rMessen').setAttribute('aria-pressed', !sv); $('rServo').setAttribute('aria-pressed', sv);
-  $('lernen').hidden = !da || sv || !lern;
-  $('messen').hidden = !da || sv || !!lern;
+  $('start').hidden = da || reiter === 'werte';
+  const sv = reiter === 'servo', wt = reiter === 'werte', ms = reiter === 'messen';
+  $('werte').hidden = !wt; if (wt) werteZeigen();
+  $('rWerte').setAttribute('aria-pressed', wt);
+  $('rMessen').setAttribute('aria-pressed', ms); $('rServo').setAttribute('aria-pressed', sv);
+  $('lernen').hidden = !da || !ms || !lern;
+  $('messen').hidden = !da || !ms || !!lern;
   $('servo').hidden = !da || !sv;
   if (!da || achse) $('null').disabled = false; else $('null').disabled = true;
   zeigen();
 }
-function spitzenLoeschen() { maxO = maxU = 0; }
-function setzeTiefe(t) { tiefe = Math.max(5, Math.min(100, Math.round(t))); merken('tiefe', tiefe); zeigen(); }
+function setzeTiefe(t) { tiefe = Math.max(5, Math.min(100, Math.round(t))); merken('tiefe', tiefe); if (modell().r[ruder]) { modell().r[ruder].t = tiefe; sichern(); } zeigen(); }
 
 // ── Servotester ──
 const KNOPF_MAX = 135;                                 // Drehbereich des Knopfs in Grad
@@ -339,7 +443,7 @@ function servoLive() {
   $('sKnopf').setAttribute('aria-valuenow', us);
   const n = Math.floor((Date.now() - sStart) / (sDauer * 100));
   $('sArt').textContent = ['aus', 'Hand', `Linear · ${n}×`, `Sprung · ${n}×`][sModus];
-  $('sAusschlag').textContent = winkel === null ? '' : `Ruder ${zahl(Math.abs(inMm(winkel)))} mm ${Math.abs(inMm(winkel)) < .05 ? '' : winkel > 0 ? 'oben' : 'unten'}`;
+  $('sAusschlag').textContent = winkel === null || brauchtNull ? '' : `${zahl(Math.abs(inMm(winkel)))} mm ${Math.abs(inMm(winkel)) < .05 ? '' : seiten(ruder)[winkel > 0 ? 0 : 1]}`;
 }
 function servoZeigen() {
   $('sBahn').setAttribute('d', bogen(-KNOPF_MAX, KNOPF_MAX));
@@ -449,7 +553,7 @@ $('verbinden').onclick = verbinden;
 $('null').onclick = () => {
   $('null').disabled = true;
   sammeln = { a: [], w: [], n: 10, neustart: 0, fertig: g => {
-    nullG = g; merken('null', g); winkel = null; spitzenLoeschen(); $('null').disabled = false;
+    nullG = g; merken('null', g); winkel = null; brauchtNull = false; $('null').disabled = false; hinweis('');
   } };
 };
 $('neu').onclick = () => { sammeln = null; $('null').disabled = false; lernStart(); };
@@ -458,7 +562,26 @@ $('lAbbruch').onclick = () => {
   sammeln = null; lern = null; hinweis('');
   ansicht();
 };
-$('reset').onclick = () => { spitzenLoeschen(); zeigen(); };
+$('reset').onclick = () => { const e = modell().r[ruder]; if (e) { delete e.o; delete e.u; sichern(); } zeigen(); };
+$('ein1').onclick = $('ein2').onclick = eintragen;
+for (const k in RUDER) { const b = document.createElement('button'); b.value = k; b.textContent = RUDER[k][0]; b.onclick = () => ruderWaehlen(k); $('wahl').append(b); }
+$('rWerte').onclick = () => { reiter = 'werte'; hinweis(''); ansicht(); };
+$('modell').onchange = e => {
+  if (e.target.value === 'neu') { daten.m.push({ n: 'Modell ' + (daten.m.length + 1), r: {} }); daten.i = daten.m.length - 1; }
+  else daten.i = +e.target.value;
+  sichern(); ruderTiefe(); brauchtNull = true; winkel = null; werteZeigen();
+};
+$('mName').oninput = e => { modell().n = e.target.value; sichern(); $('modell').options[daten.i].textContent = e.target.value || 'Ohne Namen'; };
+$('mWeg').onclick = e => {
+  if (!e.target.dataset.sicher) { e.target.dataset.sicher = 1; e.target.textContent = 'Wirklich löschen?'; return; }
+  daten.m.splice(daten.i, 1); daten.i = 0; if (!daten.m.length) daten.m = [{ n: 'Modell 1', r: {} }];
+  sichern(); ruderTiefe(); brauchtNull = true; winkel = null; werteZeigen();
+};
+$('teilen').onclick = async () => {
+  const text = werteText(); if (!text) return hinweis('Für dieses Modell ist noch nichts eingetragen.');
+  try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); hinweis('Werte kopiert.'); } }
+  catch (e) { if (e.name !== 'AbortError') hinweis('Teilen hat nicht geklappt.'); }
+};
 $('tiefe').oninput = e => setzeTiefe(+e.target.value);
 $('minus').onclick = () => setzeTiefe(tiefe - 1);
 $('plus').onclick = () => setzeTiefe(tiefe + 1);
@@ -503,7 +626,7 @@ $('sKnopf').onkeydown = e => {
   const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
   if (d && sModus) { e.preventDefault(); servo(1, sUs + d * sSchritt); }
 };
-$('dreh').onclick = () => { if (!achse) return; achse = mal(achse, -1); merken('achse', achse); winkel = null; [maxO, maxU] = [-maxU, -maxO]; zeigen(); };
+$('dreh').onclick = () => { if (!achse) return; achse = mal(achse, -1); merken('achse', achse); winkel = null; zeigen(); };
 
 setInterval(() => {
   if (!device || !device.gatt.connected || !verbundenSeit) return;
@@ -512,6 +635,7 @@ setInterval(() => {
 }, 1500);
 
 if (!navigator.bluetooth) hinweis('Dieser Browser kann kein Bluetooth. Öffne die Seite am iPhone in der App „Bluefy“.');
+ruderTiefe();
 servoZeigen();
 ansicht();
 </script>
