@@ -198,7 +198,7 @@ let winkel = null, maxO = 0, maxU = 0;
 let sammeln = null;                    // laufende Mittelung fuer Nullpunkt
 let lern = null;                       // laufendes Einlernen
 let servoCh = null, sModus = 0, sUs = 1500, sWeg = laden('servowegUs', 250), sSchritt = laden('schritt', 10), sDauer = laden('dauer', 40), sHz = 50, sStart = 0, reiter = 'messen', sOffen = false, sLaeuft = false;
-let device = null, gewollt = false, letztesPaket = 0;
+let device = null, gewollt = false, letztesPaket = 0, verbundenSeit = 0;
 
 // ── Ruderwinkel aus der Schwerkraft, nur der Anteil um das Scharnier ──
 function ruderwinkel(a) {
@@ -217,6 +217,7 @@ function hauptachse(m, start) {
 
 // ── Messpaket ──
 function paket(dv) {
+  if (!letztesPaket || Date.now() - letztesPaket > 3000) hinweis('');
   letztesPaket = Date.now();
   if (dv.byteLength < 15) return;
   if (dv.getUint8(14) === 1) return hinweis('Der Lagesensor antwortet nicht. Ist es wirklich die Sense-Version des XIAO MG24?');
@@ -412,6 +413,7 @@ async function verbinden() {
   $('verbinden').disabled = false;
   ansicht();
 }
+const beiWert = e => paket(e.target.value);
 async function anmelden() {
   $('info').textContent = 'Verbinde …';
   const server = await device.gatt.connect();
@@ -419,7 +421,9 @@ async function anmelden() {
   const ch = await dienst.getCharacteristic(WERTE);
   servoCh = await dienst.getCharacteristic(SERVO);
   sModus = 0; sUs = 1500; sHz = 50; servoZeigen();
-  ch.oncharacteristicvaluechanged = e => paket(e.target.value);
+  // Bluefy kennt nur addEventListener, die Kurzform oncharacteristicvaluechanged bleibt dort stumm
+  ch.addEventListener('characteristicvaluechanged', beiWert);
+  letztesPaket = 0; verbundenSeit = Date.now();
   await ch.startNotifications();
   $('info').textContent = 'Verbunden';
   winkel = null;
@@ -502,7 +506,9 @@ $('sKnopf').onkeydown = e => {
 $('dreh').onclick = () => { if (!achse) return; achse = mal(achse, -1); merken('achse', achse); winkel = null; [maxO, maxU] = [-maxU, -maxO]; zeigen(); };
 
 setInterval(() => {
-  if (device && device.gatt.connected && letztesPaket && Date.now() - letztesPaket > 3000) hinweis('Es kommen keine Messwerte mehr. Board kurz aus- und einschalten.');
+  if (!device || !device.gatt.connected || !verbundenSeit) return;
+  if (!letztesPaket) { if (Date.now() - verbundenSeit > 4000) hinweis('Verbunden, aber das Board schickt keine Messwerte. Board kurz ab- und wieder anstecken, dann neu verbinden.'); }
+  else if (Date.now() - letztesPaket > 3000) hinweis('Es kommen keine Messwerte mehr. Board kurz ab- und wieder anstecken.');
 }, 1500);
 
 if (!navigator.bluetooth) hinweis('Dieser Browser kann kein Bluetooth. Öffne die Seite am iPhone in der App „Bluefy“.');
