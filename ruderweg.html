@@ -4,99 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <title>Ruderweg</title>
 <style>
-  :root { --o:#d9480f; --o2:#ff7a1a; --ink:#1d1a17; --mut:#6b635b; --line:#e4ddd5; --bg:#fff; --soft:#fbf5ef; color-scheme:light; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  [hidden] { display:none !important; }
-  html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 -apple-system,system-ui,sans-serif; }
-  main { max-width:460px; margin:0 auto; padding:calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); }
-  header { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; }
-  h1 { font-size:20px; margin:0; font-weight:700; }
-  #info { font-size:14px; color:var(--mut); }
-  button { font:inherit; font-weight:600; min-height:52px; border-radius:12px; border:1.5px solid var(--line); background:#fff; color:var(--ink); padding:0 16px; touch-action:manipulation; }
-  button.haupt { background:var(--o); border-color:var(--o); color:#fff; }
-  button:disabled { opacity:.4; }
-  button:focus-visible, input:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
-  #anzeige { background:var(--soft); border-radius:18px; padding:8px 16px 16px; margin:8px 0 12px; }
-  #bild { display:block; width:100%; height:auto; }
-  #mm { font-size:76px; line-height:1; font-weight:750; letter-spacing:-2px; text-align:center; font-variant-numeric:tabular-nums; }
-  #mm small { font-size:26px; font-weight:600; letter-spacing:0; color:var(--mut); }
-  #richtung { text-align:center; color:var(--mut); font-variant-numeric:tabular-nums; margin-top:6px; }
-  #hinweis { border-left:4px solid var(--o); background:#fff4ea; padding:10px 12px; border-radius:6px; margin:0 0 12px; }
-  .zwei { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .spitzen { display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:center; margin:16px 0; }
-  .spitzen span { display:block; font-size:14px; color:var(--mut); }
-  .spitzen b { font-size:24px; font-variant-numeric:tabular-nums; }
-  .tiefe { border-top:1px solid var(--line); padding-top:14px; }
-  .tiefe label { display:flex; justify-content:space-between; align-items:baseline; }
-  .tiefe output { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .regler { display:grid; grid-template-columns:52px 1fr 52px; gap:12px; align-items:center; margin-top:8px; }
-  .regler button { padding:0; font-size:24px; }
-  input[type=range] { width:100%; accent-color:var(--o); height:44px; margin:0; }
-  #dreh { margin-top:16px; width:100%; }
-  #wahl { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
-  #wahl button { min-height:46px; padding:0 8px; font-size:15px; }
-  #vergleich { text-align:center; margin-top:8px; font-weight:600; min-height:22px; font-variant-numeric:tabular-nums; }
-  #vergleich.gut { color:#24713a; }
-  #anzeige.blass #mm, #anzeige.blass #bild { opacity:.25; }
-  .eintragen { width:100%; margin-bottom:10px; }
-  .karte { border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
-  .karte h2 { font-size:17px; margin:0 0 6px; }
-  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-  th { font-size:13px; font-weight:400; color:var(--mut); text-align:right; padding:2px 0; }
-  td { text-align:right; padding:5px 0; font-weight:650; font-size:18px; }
-  th:first-child, td:first-child { text-align:left; font-weight:400; font-size:15px; }
-  td.gut { color:#24713a; } td.ab { color:var(--o); }
-  select, input[type=text] { font:inherit; width:100%; min-height:48px; border:1.5px solid var(--line); border-radius:12px; padding:0 12px; background:#fff; color:var(--ink); }
-  #werte label { display:block; font-size:14px; color:var(--mut); margin-bottom:10px; }
-  #start p, #lernen p { margin:0 0 14px; }
-  #start, #lernen { margin-top:12px; }
-  #lernen { background:var(--soft); border-radius:18px; padding:18px 16px; }
-  #lernen h2 { font-size:20px; margin:0 0 8px; }
-  .balken { height:10px; border-radius:5px; background:var(--line); overflow:hidden; margin:0 0 16px; }
-  .balken i { display:block; height:100%; width:0; background:var(--o2); }
-  #start button { width:100%; }
-  nav { display:grid; grid-template-columns:1fr .8fr 1.1fr; gap:4px; background:var(--soft); border-radius:14px; padding:4px; margin:8px 0 12px; }
-  nav button { padding:0 4px; border:0; background:none; min-height:44px; }
-  #sSchirm { background:var(--ink); color:#fff; border-radius:18px; padding:14px 16px 10px; }
-  #sSchirm canvas { display:block; width:100%; height:64px; margin-top:8px; }
-  .zeile { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:15px; color:#d3cbc2; font-variant-numeric:tabular-nums; }
-  #sWert { font-size:60px; line-height:1.05; font-weight:750; letter-spacing:-1.5px; text-align:center; font-variant-numeric:tabular-nums; }
-  #sWert small { font-size:22px; letter-spacing:0; color:#d3cbc2; }
-  #sKnopf { display:block; width:216px; height:216px; margin:14px auto 8px; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; border-radius:50%; }
-  #sKnopf[aria-disabled=true] { opacity:.35; }
-  #sMitte { width:100%; }
-  .drei { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px; }
-  .vier { grid-template-columns:1.3fr 1fr 1fr 1.3fr; }
-  .drei button { padding:0 4px; }
-  .wahl { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; }
-  .wahl div { display:flex; gap:6px; }
-  .wahl button { min-height:44px; padding:0 11px; min-width:48px; }
-  #sEin { width:100%; margin-top:12px; }
-  .feld { border-top:1px solid var(--line); margin-top:16px; padding-top:14px; }
-  .feld label { display:flex; justify-content:space-between; align-items:baseline; }
-  .feld output { font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
-  button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:#fff; }
+:root{--bg:#000;--panel:#1a1c1a;--line:#4a4d4a;--dim:#9a979a;--acc:#00e0ff;--warn:#ffb500;--ok:#22e05a;--bad:#ff4038;--txt:#fff;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+body{padding-top:env(safe-area-inset-top);display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+main>section{max-width:520px;margin:0 auto;padding:12px 10px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+h1{font-size:16px;margin:0;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#info{font-size:13px;color:var(--dim)}
+#info::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--line)}
+#info.an::before{background:var(--ok)}
+h2{font-size:24px;color:var(--acc);margin:0 0 8px}
+button{font:700 16px -apple-system,system-ui,sans-serif;min-height:50px;border-radius:6px;border:1.5px solid var(--line);background:var(--panel);color:var(--txt);padding:0 12px;touch-action:manipulation}
+button.haupt{background:var(--acc);border-color:var(--acc);color:#000}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#000}
+button:disabled{opacity:.35}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#hinweis{margin:10px 10px 0;border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px;font-size:14px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Start */
+#start{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+#start p{margin:0;color:var(--dim)}
+#start button{border-radius:10px;padding:0 28px;min-height:54px;font-weight:800;font-size:18px}
+#start .rand{background:none;border-color:var(--acc);color:var(--acc);font-size:16px}
+#start .titel,.num,#mmWert,#sWert{font-family:"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:700}
+#start .titel{font-size:26px;color:var(--acc)}
+/* Messen */
+#wahl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#wahl button{min-height:44px;padding:0 6px;font-size:15px}
+#anzeige{border:1px solid var(--line);padding:6px 12px 14px;margin-bottom:10px}
+#bild{display:block;width:100%;height:auto;max-height:150px}
+#mm{font-size:72px;line-height:1.05;text-align:center}
+#mm small{font-size:24px;font-weight:600;color:var(--dim)}
+#richtung{text-align:center;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:4px}
+#vergleich{text-align:center;margin-top:8px;font-weight:700;font-size:17px;min-height:22px;color:var(--warn);font-variant-numeric:tabular-nums}
+#vergleich.gut{color:var(--ok)}
+#anzeige.blass #mm,#anzeige.blass #bild{opacity:.3}
+.eintragen{width:100%;margin-bottom:8px}
+.spitzen{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;margin:14px 2px}
+.spitzen span,.lbl,#werte label,th{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.spitzen span{display:block}
+.spitzen b{font-size:24px;font-variant-numeric:tabular-nums}
+.tiefe,.feld{border-top:1px solid var(--line);padding:14px 2px 0;margin-top:14px}
+.tiefe label,.feld label{display:flex;justify-content:space-between;align-items:baseline}
+.tiefe output,.feld output{font-size:20px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.regler{display:grid;grid-template-columns:50px 1fr 50px;gap:12px;align-items:center;margin-top:8px}
+.regler button{padding:0;font-size:24px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px;margin:0}
+#dreh{margin-top:14px;width:100%}
+/* Einlernen */
+#lernen p{margin:0 0 14px;line-height:1.45}
+.balken{height:10px;border-radius:5px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:0 0 16px}
+.balken i{display:block;height:100%;width:0;background:var(--ok)}
+/* Werte */
+#werte label{display:block;margin-bottom:10px}
+select,input[type=text]{display:block;margin-top:5px;font:600 16px -apple-system,system-ui,sans-serif;width:100%;min-height:46px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--panel);color:var(--txt)}
+.karte{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px}
+.karte h2{font-size:17px;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:11px;letter-spacing:.5px;text-align:right;padding:2px 0}
+td{text-align:right;padding:5px 0;font-weight:700;font-size:17px}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:400;font-size:14px;color:var(--dim)}
+td.gut{color:var(--ok)}td.ab{color:var(--warn)}
+/* Servotester */
+#sSchirm{border:1px solid var(--line);padding:10px 12px 8px;margin-bottom:10px}
+#sSchirm canvas{display:block;width:100%;height:64px;margin-top:6px}
+.zeile{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+#sWert{font-size:60px;line-height:1.05;text-align:center;color:var(--acc)}
+#sWert small{font-size:22px;color:var(--dim)}
+#sKnopf{display:block;width:210px;height:210px;margin:14px auto 8px;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:50%}
+#sKnopf[aria-disabled=true]{opacity:.35}
+#sMitte,#sEin{width:100%}
+.drei{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:8px;margin-top:8px}
+.drei button{padding:0 4px}
+.wahl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.wahl div{display:flex;gap:6px}
+.wahl button{min-height:44px;padding:0 10px;min-width:48px}
+/* Tabbar */
+nav{display:flex;border-top:1px solid #222;background:#000;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:54px;background:none!important;border:none;border-radius:0;color:#8e8e93!important;padding:8px 0 6px;font:600 11px -apple-system,system-ui;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button[aria-pressed=true]{color:var(--acc)!important}
+nav svg{width:24px;height:24px}
 </style>
 </head>
 <body>
+<header><h1>Ruderweg</h1><span id="info" role="status">Nicht verbunden</span></header>
+<div id="hinweis" role="alert" hidden></div>
 <main>
-  <header><h1>Ruderweg</h1><span id="info" role="status">Nicht verbunden</span></header>
-
-  <div id="hinweis" role="alert" hidden></div>
-
   <section id="start">
-    <p>Board einschalten und mit dem iPhone verbinden. In der Liste heißt es „Ruderweg“.</p>
-    <button class="haupt" id="verbinden">Verbinden</button>
+    <svg viewBox="0 0 180 180" width="120" height="120" aria-hidden="true"><rect width="180" height="180" rx="36" fill="#0b202d"/><path d="M106 97H162" stroke="#465f6e" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M22 98C22 80 48 74 72 77C86 79 96 83 104 88L104 106C88 110 58 113 40 111C28 109 22 105 22 98Z" fill="none" stroke="#4cc3ea" stroke-width="7.5" stroke-linejoin="round"/><path d="M106 97L154 66" stroke="#4cc3ea" stroke-width="9" stroke-linecap="round"/><circle cx="106" cy="97" r="8" fill="#f29a38"/></svg>
+    <div class="titel">Ruderweg</div>
+    <p>XIAO am Ruder, Servotester inklusive</p>
+    <button class="haupt" id="verbinden">Board verbinden</button>
+    <button class="rand" id="nurWerte">Nur Werte ansehen</button>
   </section>
-
-  <nav id="reiter">
-    <button id="rMessen" aria-pressed="true">Messen</button>
-    <button id="rWerte" aria-pressed="false">Werte</button>
-    <button id="rServo" aria-pressed="false">Servotester</button>
-  </nav>
 
   <section id="lernen" hidden>
     <h2 id="lTitel"></h2>
@@ -112,10 +119,10 @@
     <div id="wahl" role="group" aria-label="Ruder auswählen"></div>
     <div id="anzeige">
       <svg id="bild" viewBox="0 0 360 150" aria-hidden="true">
-        <path d="M16 78 C16 52 70 44 120 47 C170 50 205 58 232 65 L232 88 C200 90 90 96 50 94 C26 92 16 88 16 78Z" fill="#fff" stroke="#1d1a17" stroke-width="2.5"/>
-        <line x1="238" y1="76" x2="348" y2="76" stroke="#b9aea3" stroke-width="2" stroke-dasharray="5 5"/>
-        <g id="ruder"><path d="M238 65 L342 75 Q345 76 342 77.5 L238 88 Q232 76.5 238 65Z" fill="#ff7a1a" stroke="#1d1a17" stroke-width="2.5" stroke-linejoin="round"/></g>
-        <circle cx="238" cy="76.5" r="4" fill="#1d1a17"/>
+        <path d="M16 78 C16 52 70 44 120 47 C170 50 205 58 232 65 L232 88 C200 90 90 96 50 94 C26 92 16 88 16 78Z" fill="#0b202d" stroke="#4cc3ea" stroke-width="2.5"/>
+        <line x1="238" y1="76" x2="348" y2="76" stroke="#465f6e" stroke-width="2" stroke-dasharray="5 5"/>
+        <g id="ruder"><path d="M238 65 L342 75 Q345 76 342 77.5 L238 88 Q232 76.5 238 65Z" fill="#00e0ff" stroke="#00e0ff" stroke-width="2.5" stroke-linejoin="round"/></g>
+        <circle cx="238" cy="76.5" r="5" fill="#f29a38"/>
       </svg>
       <div id="mm"><span id="mmWert">0,0</span> <small>mm</small></div>
       <div id="richtung">neutral</div>
@@ -165,17 +172,17 @@
     <button class="eintragen" id="ein2" style="margin:10px 0 0" disabled>Eintragen</button>
 
     <svg id="sKnopf" viewBox="0 0 216 216" role="slider" tabindex="0" aria-label="Drehknopf Impulslänge">
-      <path id="sBahn" fill="none" stroke="#e4ddd5" stroke-width="10" stroke-linecap="round"/>
-      <path id="sBogen" fill="none" stroke="#ff7a1a" stroke-width="10" stroke-linecap="round"/>
-      <line x1="108" y1="4" x2="108" y2="18" stroke="#1d1a17" stroke-width="3"/>
+      <path id="sBahn" fill="none" stroke="#3a3d3a" stroke-width="10" stroke-linecap="round"/>
+      <path id="sBogen" fill="none" stroke="#00e0ff" stroke-width="10" stroke-linecap="round"/>
+      <line x1="108" y1="4" x2="108" y2="18" stroke="#fff" stroke-width="3"/>
       <g id="sDreh">
-        <circle cx="108" cy="108" r="78" fill="#fbf5ef" stroke="#1d1a17" stroke-width="2.5"/>
-        <line x1="108" y1="38" x2="108" y2="62" stroke="#d9480f" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="108" cy="108" r="78" fill="#1a1c1a" stroke="#4a4d4a" stroke-width="2.5"/>
+        <line x1="108" y1="38" x2="108" y2="62" stroke="#f29a38" stroke-width="8" stroke-linecap="round"/>
       </g>
     </svg>
 
     <button id="sMitte">Mitte 1500 µs</button>
-    <div class="drei vier">
+    <div class="drei">
       <button id="sLinks"></button>
       <button id="sMinus" aria-label="Einen Schritt weniger">−</button>
       <button id="sPlus" aria-label="Einen Schritt mehr">+</button>
@@ -197,6 +204,11 @@
     <div class="feld wahl"><span>Takt</span><div id="sTakt"></div></div>
   </section>
 </main>
+<nav id="reiter">
+  <button id="rMessen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c0-3 5-4 10-2v4c-5 1-10 1-10-2z"/><path d="M14 14l7-6"/></svg>Messen</button>
+  <button id="rWerte" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Werte</button>
+  <button id="rServo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4"/></svg>Servotester</button>
+</nav>
 
 <script>
 'use strict';
@@ -226,7 +238,12 @@ const RUDER = {
   wl: ['Wölbklappe links', 'wr'], wr: ['Wölbklappe rechts', 'wl'],
   h: ['Höhenruder'], s: ['Seitenruder'] };
 let daten = laden('modelle', null);    // je Modell und Ruder: t Rudertiefe, o/u Winkel in Grad
-if (!daten || !Array.isArray(daten.m) || !daten.m.length) daten = { i: 0, m: [{ n: 'Modell 1', r: {} }] };
+if (!daten || !Array.isArray(daten.m) || !daten.m.length) {
+  let namen = null;                    // Flieger aus der F3K-Tracker-App uebernehmen
+  try { namen = JSON.parse(localStorage.getItem('f3kb.planes')); } catch {}
+  if (!Array.isArray(namen) || !namen.length) namen = ['Vortex 5', 'Falcon'];
+  daten = { i: 0, m: namen.map(n => ({ n: String(n), r: {} })) };
+}
 if (!daten.m[daten.i]) daten.i = 0;
 let ruder = laden('ruder', 'ql'); if (!RUDER[ruder]) ruder = 'ql';
 let brauchtNull = true;                // nach dem Umsetzen zaehlt die alte Null nicht mehr
@@ -356,6 +373,7 @@ function zeigen() {
   $('lO').textContent = gross(so); $('lU').textContent = gross(su);
   $('maxO').textContent = mmText(mmVon(ruder, 'o')); $('maxU').textContent = mmText(mmVon(ruder, 'u'));
   $('tiefeWert').textContent = tiefe + ' mm'; $('tiefe').value = tiefe;
+  document.querySelector('h1').textContent = modell().n || 'Ruderweg';
   for (const b of $('wahl').children) b.setAttribute('aria-pressed', b.value === ruder);
 }
 function eintragen() {
@@ -406,9 +424,12 @@ function werteText() {
   return z.length > 1 ? z.join('\n') : '';
 }
 function hinweis(t) { const h = $('hinweis'); if (h.textContent !== t) h.textContent = t; h.hidden = !t; }
+let letzter = '';
 function ansicht() {
+  if (letzter !== reiter) { letzter = reiter; document.querySelector('main').scrollTop = 0; }
   const da = !!(device && device.gatt.connected);
   $('start').hidden = da || reiter === 'werte';
+  $('info').className = da ? 'an' : '';
   const sv = reiter === 'servo', wt = reiter === 'werte', ms = reiter === 'messen';
   $('werte').hidden = !wt; if (wt) werteZeigen();
   $('rWerte').setAttribute('aria-pressed', wt);
@@ -474,8 +495,8 @@ function kurve() {
   const c = $('sKurve'), k = devicePixelRatio || 1, b = c.clientWidth, h = c.clientHeight;
   if (c.width !== b * k) { c.width = b * k; c.height = h * k; }
   const x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, b, h);
-  x.strokeStyle = '#5a534c'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, h / 2); x.lineTo(b, h / 2); x.stroke();
-  x.strokeStyle = '#ff7a1a'; x.lineWidth = 2.5; x.beginPath();
+  x.strokeStyle = '#4a4d4a'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, h / 2); x.lineTo(b, h / 2); x.stroke();
+  x.strokeStyle = '#00e0ff'; x.lineWidth = 2.5; x.beginPath();
   let neu = true;
   verlauf.forEach((v, i) => { if (v === null) { neu = true; return; }
     const px = (120 - verlauf.length + i) / 119 * b, py = h / 2 - (v - 1500) / sWeg * (h / 2 - 4);
@@ -530,7 +551,7 @@ async function anmelden() {
   letztesPaket = 0; verbundenSeit = Date.now();
   await ch.startNotifications();
   $('info').textContent = 'Verbunden';
-  winkel = null;
+  winkel = null; wach();
   if (!achse || !nullG) lernStart(); else ansicht();
   try { navigator.bluefy && navigator.bluefy.setScreenDimEnabled(true); } catch {}
 }
@@ -548,8 +569,13 @@ async function getrennt() {
   ansicht();
 }
 
+// Bildschirm wach halten, wie in der Tracker-App
+async function wach() { try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && device && device.gatt.connected) wach(); });
+
 // ── Bedienung ──
 $('verbinden').onclick = verbinden;
+$('nurWerte').onclick = () => $('rWerte').onclick();
 $('null').onclick = () => {
   $('null').disabled = true;
   sammeln = { a: [], w: [], n: 10, neustart: 0, fertig: g => {
@@ -569,13 +595,13 @@ $('rWerte').onclick = () => { reiter = 'werte'; hinweis(''); ansicht(); };
 $('modell').onchange = e => {
   if (e.target.value === 'neu') { daten.m.push({ n: 'Modell ' + (daten.m.length + 1), r: {} }); daten.i = daten.m.length - 1; }
   else daten.i = +e.target.value;
-  sichern(); ruderTiefe(); brauchtNull = true; winkel = null; werteZeigen();
+  sichern(); ruderTiefe(); brauchtNull = true; winkel = null; werteZeigen(); zeigen();
 };
-$('mName').oninput = e => { modell().n = e.target.value; sichern(); $('modell').options[daten.i].textContent = e.target.value || 'Ohne Namen'; };
+$('mName').oninput = e => { modell().n = e.target.value; sichern(); $('modell').options[daten.i].textContent = e.target.value || 'Ohne Namen'; zeigen(); };
 $('mWeg').onclick = e => {
   if (!e.target.dataset.sicher) { e.target.dataset.sicher = 1; e.target.textContent = 'Wirklich löschen?'; return; }
   daten.m.splice(daten.i, 1); daten.i = 0; if (!daten.m.length) daten.m = [{ n: 'Modell 1', r: {} }];
-  sichern(); ruderTiefe(); brauchtNull = true; winkel = null; werteZeigen();
+  sichern(); ruderTiefe(); brauchtNull = true; winkel = null; werteZeigen(); zeigen();
 };
 $('teilen').onclick = async () => {
   const text = werteText(); if (!text) return hinweis('Für dieses Modell ist noch nichts eingetragen.');
